@@ -481,8 +481,8 @@ export default function Home() {
               <p className="mt-12 text-md font-bold uppercase tracking-[0.14em] text-[var(--accent-color)]">Move More, at Your Own Pace.</p>
               <h1 className="mt-2 text-balance text-5xl font-semibold tracking-[-0.02em] text-[var(--text-strong)] sm:text-7xl">Your Walking Companion</h1>
               <p className="mt-12 max-w-3xl text-pretty text-lg leading-8 text-[var(--text-muted)]">
-                Stay connected with your movement, discover your own pace, and get a little encouragement along the way. It brings together thoughtful tools and
-                gentle guidance to help you keep moving, wherever life takes you.
+                Stay connected with your movement, discover your own pace, and get a little encouragement along the way. It brings together thoughtful features
+                and gentle guidance to help you keep moving, wherever life takes you.
               </p>
 
               <AppStoreButton className="mt-12" />
