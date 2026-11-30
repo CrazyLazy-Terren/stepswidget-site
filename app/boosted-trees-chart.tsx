@@ -104,7 +104,6 @@ const colors = {
   idle: 'var(--border-strong)',
   nodeFill: 'var(--page-bg)',
   activeFill: 'color-mix(in oklch, var(--accent-color) 12%, var(--page-bg))',
-  onAccent: 'var(--button-text)',
   text: 'var(--text-strong)',
   muted: 'var(--text-muted)',
   subtle: 'var(--text-subtle)',
@@ -421,8 +420,8 @@ function ResultBlock({
   const short = target < goal
   // Last, as the count lands.
   const transition = fade(4, 'fill', 'stroke', 'stroke-width', 'opacity')
-  // Text on the solid accent takes the theme's on-accent ink.
-  const ink = short ? colors.onAccent : colors.text
+  // The block keeps its light fill in both states; only the status line changes.
+  const ink = colors.text
   const cx = x + w / 2
   const rows = resultLayout(numberSize)
   const h = rows.h
@@ -435,7 +434,7 @@ function ResultBlock({
         width={w}
         height={h}
         rx={16}
-        style={{ fill: short ? colors.active : colors.activeFill, stroke: colors.active, strokeWidth: short ? 0 : 1.5, transition }}
+        style={{ fill: colors.activeFill, stroke: colors.active, strokeWidth: 1.5, transition }}
       />
       <text x={cx} y={top + rows.number} textAnchor="middle" className="tabular-nums" style={{ fill: ink, fontSize: numberSize, fontWeight: 600, transition }}>
         {format(projection)}
@@ -445,12 +444,12 @@ function ResultBlock({
         x2={x + w - 16}
         y1={dividerY}
         y2={dividerY}
-        style={{ stroke: short ? 'color-mix(in oklch, var(--button-text) 30%, transparent)' : colors.idle, strokeWidth: 1, transition }}
+        style={{ stroke: colors.idle, strokeWidth: 1, transition }}
       />
       {/* Both statuses are always there and crossfade with the block; the gap counts with the total. */}
-      <text x={cx} y={top + rows.status} textAnchor="middle" className="tabular-nums" style={{ fill: colors.onAccent, fontSize: 12, opacity: short ? 1 : 0, transition }}>
+      <text x={cx} y={top + rows.status} textAnchor="middle" className="tabular-nums" style={{ fill: colors.text, fontSize: 12, opacity: short ? 1 : 0, transition }}>
         <tspan style={{ opacity: 0.85 }}>{`${format(Math.max(goal - projection, 0))} short of ${format(goal)} `}</tspan>
-        <tspan style={{ fontWeight: 600 }}>Send</tspan>
+        <tspan style={{ fill: colors.active, fontWeight: 600 }}>Send</tspan>
       </text>
       <text x={cx} y={top + rows.status} textAnchor="middle" style={{ fill: colors.text, fontSize: 12, opacity: short ? 0 : 1, transition }}>
         <tspan style={{ opacity: 0.85 }}>{`on track for ${format(goal)} `}</tspan>

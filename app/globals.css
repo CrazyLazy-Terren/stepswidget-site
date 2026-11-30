@@ -289,6 +289,7 @@ body {
 .widget-tile > img {
   transition:
     scale 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    /* Short, so the tilt follows the pointer without lagging behind it. */ transform 180ms ease-out,
     opacity 250ms ease-out;
 }
 
@@ -301,11 +302,8 @@ body {
 
   .widget-tile:hover > img {
     scale: 1.075;
-  }
-
-  /* The rest fall back while one is hovered. */
-  .widget-wall:has(.widget-tile:hover) .widget-tile:not(:hover) > img {
-    opacity: 0.4;
+    /* Tilts toward the pointer: --tilt-x/--tilt-y are set by WidgetStyleWall. */
+    transform: perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   }
 }
 
@@ -334,8 +332,7 @@ html[data-theme='light'] .widget-tile-dark {
   transition:
     opacity 400ms ease-out,
     transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    /* The card's own hover scale. */
-    scale 150ms ease-out;
+    /* The card's own hover scale. */ scale 150ms ease-out;
 }
 
 .ios-notification[data-visible='true'] .ios-notification-card {
@@ -390,6 +387,7 @@ html[data-theme='light'] .widget-tile-dark {
   .widget-tile:hover > img {
     transition: none;
     scale: none;
+    transform: none;
   }
 
   .chart-fade-in {

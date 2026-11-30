@@ -563,8 +563,18 @@ export default function Home() {
             body="You’ve closed bigger gaps than 2,100 steps, and 8h is plenty of room."
           />
         </div>
-        <BoostedTreesChart />
-        <ArrowLink href="/docs/goal-reminders/how-goal-reminders-work" className="mt-6 text-sm font-medium text-[var(--accent-color)] transition hover:opacity-80">
+        {/* The model card, on a soft gradient instead of its usual surface. */}
+        <div
+          className="mt-12 rounded-2xl [&>figure]:mt-0 [&>figure]:border-0 [&>figure]:bg-transparent"
+          style={{
+            backgroundImage:
+              'linear-gradient(100deg, color-mix(in oklch, var(--accent-color) 25%, transparent), color-mix(in oklch, var(--accent-pink) 25%, transparent) 50%, color-mix(in oklch, var(--accent-sky) 25%, transparent))',
+          }}>
+          <BoostedTreesChart />
+        </div>
+        <ArrowLink
+          href="/docs/goal-reminders/how-goal-reminders-work"
+          className="mt-6 text-sm font-medium text-[var(--accent-color)] transition hover:opacity-80">
           How the projection works
         </ArrowLink>
       </PageSection>

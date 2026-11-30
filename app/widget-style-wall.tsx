@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { SectionHeading } from './section-heading'
 import { widgetTiles } from './widget-tiles'
 
@@ -16,6 +16,32 @@ import { widgetTiles } from './widget-tiles'
  * sweeping diagonally across it. They rise into place in a wave along that
  * sweep the first time the wall scrolls into view.
  */
+/** Largest tilt, in degrees, when the pointer is at a tile's edge. */
+const MAX_TILT = 12
+
+/**
+ * Tilts the hovered tile so the side under the pointer comes toward the
+ * viewer. The CSS hover rule reads the angles; mouse/pen only, matching its
+ * (hover: hover) guard.
+ */
+function tiltTowardPointer(event: PointerEvent<HTMLLIElement>) {
+  if (event.pointerType === 'touch') {
+    return
+  }
+  const tile = event.currentTarget
+  const rect = tile.getBoundingClientRect()
+  // -1 at the left/top edge, 1 at the right/bottom edge.
+  const x = ((event.clientX - rect.left) / rect.width) * 2 - 1
+  const y = ((event.clientY - rect.top) / rect.height) * 2 - 1
+  tile.style.setProperty('--tilt-x', `${(y * MAX_TILT).toFixed(2)}deg`)
+  tile.style.setProperty('--tilt-y', `${(-x * MAX_TILT).toFixed(2)}deg`)
+}
+
+function resetTilt(event: PointerEvent<HTMLLIElement>) {
+  event.currentTarget.style.removeProperty('--tilt-x')
+  event.currentTarget.style.removeProperty('--tilt-y')
+}
+
 export function WidgetStyleWall({ heading }: { heading?: ReactNode }) {
   const wallRef = useRef<HTMLUListElement>(null)
 
@@ -67,7 +93,12 @@ export function WidgetStyleWall({ heading }: { heading?: ReactNode }) {
           // The list is already in grid order; the wave follows the colour
           // sweep's diagonals.
           return (
-            <li key={tile.id} className="widget-tile" style={{ '--tile-delay': `${tile.wave * 120}ms` } as CSSProperties}>
+            <li
+              key={tile.id}
+              className="widget-tile"
+              style={{ '--tile-delay': `${tile.wave * 120}ms` } as CSSProperties}
+              onPointerMove={tiltTowardPointer}
+              onPointerLeave={resetTilt}>
               <Image
                 src={tile.light}
                 alt={tile.alt}
