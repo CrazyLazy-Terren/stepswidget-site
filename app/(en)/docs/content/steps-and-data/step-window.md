@@ -4,7 +4,7 @@ title: The step window
 metaTitle: Last 24-Hour Mode and Start of Day in Steps Widget
 description: Change what "today" means — push the day boundary up to eight hours past midnight for night owls, or drop the calendar day for a rolling 24-hour window.
 order: 1
-updated: 2026-11-22
+updated: 2026-11-30
 readingTime: 4 min read
 keywords:
   - last 24 hours steps
@@ -23,7 +23,7 @@ If you are often awake past midnight, the default boundary splits your evening i
 
 The picker shows real times in your locale — 12:00 AM through 8:00 AM — and the app explains it in one line: *"Steps before this time count toward yesterday."*
 
-This shifts everything consistently: the widgets, the goal, Insight, and the reminder model's sense of how much day you have left. It does not change what Apple Health stores, only the window the app reads.
+This shifts the widgets, the goal, the comparison to yesterday, and the reminder model's sense of how much day you have left. Insight is the exception: it still groups your history into calendar days, midnight to midnight. None of this changes what Apple Health stores, only the window the app reads.
 
 It also slides the reminder window. Reminders run from the 11th to the 23rd hour of your day, so a day starting at 3:00 AM moves them from 11:00–23:00 to 14:00–02:00. See [Reminder timing and devices](/docs/goal-reminders/reminder-timing-and-devices).
 
@@ -35,7 +35,7 @@ Turn it on and **Start of Day** disappears from Settings, because a day boundary
 
 This suits a genuinely irregular schedule — shift work, frequent long-haul travel, anyone whose waking hours do not line up with a calendar. Your goal is then read as a rolling target: the app expects your trailing 24-hour total to sit near your goal at any moment, rather than climbing from zero each morning.
 
-> **Note:** The reminder model still reasons in hours of the day, because that is what it was trained on. In Last 24-Hour mode the projection is against your rolling total rather than a day that resets — the app's own explanation is *"Last 24-Hour mode uses a rolling 24-hour window, and your total steps are expected to align with your goal."*
+> **Note:** Forecast reminders need a day that ends, and a rolling window never does. In Last 24-Hour mode the app treats your projection as landing exactly on your goal, so **Falling behind** and **Ahead of pace** reminders do not fire. The app's own explanation is *"Last 24-Hour mode uses a rolling 24-hour window, and your total steps are expected to align with your goal."* If you want those reminders on a late schedule, use **Start of Day** instead.
 
 ## Which should I use?
 
