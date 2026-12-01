@@ -50,7 +50,7 @@ A **Welcome!** screen then walks through three quick steps: Apple Health, widget
 
 Open **Settings** in the app. The first row is **Daily Goal** — type a number or drag the slider, which runs from 2,200 to 20,000 in steps of 200. The default is 8,000.
 
-The goal is the number everything else measures against: the progress ring in every widget, and the target the reminder model projects you against. [Set your daily goal](/docs/getting-started/set-your-daily-goal) covers how to pick a figure you will actually hit. If you want to build up to a bigger number, tap **Walking Plan** under the slider — see [Walking Plan](/docs/getting-started/walking-plan).
+The goal is the number everything else measures against: the progress ring in every widget, and the target the reminder model projects you against. [Set your daily goal](/docs/getting-started/set-your-daily-goal) covers how to pick a figure you will actually hit, and the [step goal calculator](/tools/step-goal-calculator) suggests a number for what you're walking for, with a week-by-week ramp to reach it. If you want to build up to a bigger number, tap **Walking Plan** under the slider — see [Walking Plan](/docs/getting-started/walking-plan).
 
 ## Step 4: Add a widget
 

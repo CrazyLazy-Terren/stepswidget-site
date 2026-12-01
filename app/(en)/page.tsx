@@ -10,7 +10,7 @@ import { DuoMockup } from '../duo-mockup'
 import { HeroPreview } from '../hero-preview'
 import { WidgetStyleWall } from '../widget-style-wall'
 import { IOSNotification } from '../ios-notification'
-import { IPhoneCarousel } from '../iphone-carousel'
+import { LockScreenRow } from '../lock-screen-row'
 import { IPhoneMockup } from '../iphone-mockup'
 import { PageSection, pageGutter } from '../page-shell'
 import { SectionHeading } from '../section-heading'
@@ -184,11 +184,28 @@ function StreakBar({ filled, className = '' }: { filled: number; className?: str
   )
 }
 
+/** Icon paths on a 24-unit grid, stroked. */
 const trustFacts = [
-  { label: 'Step data', value: 'Read from Apple Health on device' },
-  { label: 'The model', value: 'Trains and runs on your device' },
-  { label: 'Account', value: 'None — there is nothing to sign in to' },
-  { label: 'Nudges', value: 'Free, including every setting' },
+  {
+    label: 'Step data',
+    value: 'Read from Apple Health on device',
+    icon: 'M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2Z',
+  },
+  {
+    label: 'The model',
+    value: 'Trains and runs on your device',
+    icon: 'M8 4.5h8A3.5 3.5 0 0 1 19.5 8v8a3.5 3.5 0 0 1-3.5 3.5H8A3.5 3.5 0 0 1 4.5 16V8A3.5 3.5 0 0 1 8 4.5ZM9.5 9.5h5v5h-5zM9 2v2.5M15 2v2.5M9 19.5V22M15 19.5V22M2 9h2.5M2 15h2.5M19.5 9H22M19.5 15H22',
+  },
+  {
+    label: 'Account',
+    value: 'None — there is nothing to sign in to',
+    icon: 'M12 12a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5ZM5 20c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5M4 4l16 16',
+  },
+  {
+    label: 'Nudges',
+    value: 'Free, including every setting',
+    icon: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5l1.5-2ZM10 21h4',
+  },
 ]
 
 const storyParagraphs = [
@@ -530,14 +547,34 @@ export default function Home() {
         </details>
       </PageSection>
       <PageSection paddingY="section">
-        <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {trustFacts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-subtle)]">{fact.label}</dt>
-              <dd className="mt-2 leading-7 text-[var(--text-strong)]">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="flex flex-col gap-12 md:flex-row md:items-center lg:gap-16">
+          <div className="w-full md:max-w-md md:flex-1 lg:max-w-xl">
+            <LockScreenRow />
+          </div>
+          <dl className="grid flex-1 grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+            {trustFacts.map((fact) => (
+              <div key={fact.label} className="flex flex-col gap-4">
+                <span className="flex size-10 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--accent-color)_14%,transparent)] text-[var(--accent-color)]">
+                  <svg
+                    className="size-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true">
+                    <path d={fact.icon} />
+                  </svg>
+                </span>
+                <div>
+                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-subtle)]">{fact.label}</dt>
+                  <dd className="mt-1.5 text-lg leading-snug font-semibold text-balance text-[var(--text-strong)]">{fact.value}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </div>
       </PageSection>
       {/* <PageSection id="features" paddingY="section">
         <Image
@@ -663,7 +700,7 @@ export default function Home() {
                     <span
                       className={`relative flex aspect-square w-full items-center justify-center rounded-lg ${
                         day === 'skipped'
-                          ? 'border-2 border-dashed border-[color:var(--accent-color)] text-[var(--accent-color)]'
+                          ? 'border-2 border-dashed border-[color:var(--accent-color)] bg-[var(--background)] text-[var(--accent-color)]'
                           : 'bg-[var(--accent-color)] text-[var(--button-text)]'
                       } ${isToday ? 'ring-2 ring-[color:var(--accent-color)] ring-offset-2 ring-offset-[var(--page-bg)]' : ''}`}>
                       <span className="sr-only">{`Day ${index + 1}: ${streakDayLabel[day]}${isToday ? ' (today)' : ''}`}</span>
@@ -675,7 +712,7 @@ export default function Home() {
                         </svg>
                       )}
                       {day === 'earned' ? (
-                        <span className="absolute -right-1.5 -top-1.5 z-10 rounded-full border border-[color:var(--accent-color)] bg-[var(--page-bg)] p-0.5 text-[var(--accent-color)]  sm:-right-2 sm:-top-2 sm:p-1">
+                        <span className="absolute -right-1.5 -top-1.5 z-10 rounded-full border border-[color:var(--accent-color)] bg-[var(--background)] p-0.5 text-[var(--accent-color)]  sm:-right-2 sm:-top-2 sm:p-1">
                           <ShieldIcon className="size-3 sm:size-4" filled />
                         </span>
                       ) : null}

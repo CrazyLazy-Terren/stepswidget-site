@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useState, type ReactNode } from 'react'
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { buildUpPlan, calculate, explain, goalById, goals, stepsPerMinute, type GoalId } from './goals'
 import { kcalOptions, registerStepGoalTool, type KcalOption } from './webmcp'
 
@@ -9,6 +9,12 @@ type Units = 'metric' | 'imperial'
 const nf = new Intl.NumberFormat('en-US')
 const kgPerLb = 0.45359237
 const cmPerIn = 2.54
+
+/** Inline style that tells a .range-slider how much of its track to fill. */
+function rangeFill(value: number, min: number, max: number): CSSProperties {
+  const ratio = max > min ? (value - min) / (max - min) : 0
+  return { '--fill': `${Math.min(Math.max(ratio, 0), 1) * 100}%` } as CSSProperties
+}
 
 function NumberField({
   label,
@@ -39,7 +45,7 @@ function NumberField({
         {label}
       </label>
       {hint && <p className="mt-1 text-sm leading-6 text-[var(--text-subtle)]">{hint}</p>}
-      <div className="mt-2 flex items-center rounded-md border border-[color:var(--border-strong)] bg-[var(--control-bg)] focus-within:border-[color:var(--accent-color)]">
+      <div className="mt-2 flex items-center rounded-md border border-[color:var(--border-strong)] bg-[var(--background)] focus-within:border-[color:var(--accent-color)]">
         <input
           id={id}
           type="number"
@@ -49,7 +55,7 @@ function NumberField({
           step={step}
           value={Number.isFinite(value) ? value : ''}
           onChange={(event) => onChange(event.target.valueAsNumber)}
-          className="w-full min-w-0 bg-transparent px-3 py-2.5 text-base tabular-nums text-[var(--text-strong)] outline-none"
+          className="w-full min-w-0  px-3 py-2.5 text-base tabular-nums text-[var(--text-strong)] outline-none"
         />
         {suffix && <span className="pr-3 text-sm text-[var(--text-subtle)]">{suffix}</span>}
       </div>
@@ -62,7 +68,8 @@ function NumberField({
         step={step}
         value={Number.isFinite(value) ? Math.min(value, sliderMax ?? max) : min}
         onChange={(event) => onChange(event.target.valueAsNumber)}
-        className="mt-3 h-2 w-full cursor-pointer accent-[var(--accent-color)]"
+        style={rangeFill(Number.isFinite(value) ? value : min, min, sliderMax ?? max)}
+        className="range-slider mt-3 w-full"
       />
     </div>
   )
@@ -182,7 +189,7 @@ export function StepGoalCalculator() {
             id={goalSelectId}
             value={goal}
             onChange={(event) => setGoal(event.target.value as GoalId)}
-            className="w-full cursor-pointer appearance-none rounded-md border border-[color:var(--border-strong)] bg-[var(--control-bg)] py-3 pl-3 pr-10 text-base font-semibold text-[var(--text-strong)] outline-none focus:border-[color:var(--accent-color)]">
+            className="w-full cursor-pointer appearance-none rounded-md border border-[color:var(--border-strong)] bg-[var(--background)] py-3 pl-3 pr-10 text-base font-semibold text-[var(--text-strong)] outline-none focus:border-[color:var(--accent-color)]">
             {goals.map((option) => (
               <option key={option.id} value={option.id}>
                 {option.label}
@@ -276,7 +283,7 @@ export function StepGoalCalculator() {
 
       {/* Result */}
       <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start" aria-live="polite">
-        <div className="rounded-lg border border-[color:var(--border)] bg-[var(--surface-2)] p-6 sm:p-8">
+        <div className="rounded-lg border-2 border-[color:var(--accent-color)] bg-[var(--surface-2)] p-6 sm:p-8">
           <p className="text-sm font-semibold text-[var(--text-strong)]">Your daily step goal · {selected.label}</p>
           <p className="mt-3 text-6xl font-semibold tracking-[-0.03em] tabular-nums text-[var(--accent-color)] sm:text-7xl">{nf.format(result.target)}</p>
           <p className="mt-1 text-[var(--text-muted)]">steps a day</p>
@@ -359,7 +366,8 @@ export function StepGoalCalculator() {
                 step={1}
                 value={weeks}
                 onChange={(event) => setChosenWeeks(event.target.valueAsNumber)}
-                className="mt-3 h-2 w-full cursor-pointer accent-[var(--accent-color)]"
+                style={rangeFill(weeks, 1, weeksMax)}
+                className="range-slider mt-3 w-full"
               />
               <div className="mt-1 flex justify-between text-xs text-[var(--text-subtle)]">
                 <span>1 week</span>

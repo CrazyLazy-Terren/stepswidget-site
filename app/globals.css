@@ -469,3 +469,85 @@ html[data-accent='sky'] [data-accent-option='sky'] .accent-swatch {
     0 0 8px var(--accent-glow),
     0 4px 16px var(--accent-soft-glow);
 }
+
+/*
+ * Range sliders. Drawn by hand instead of with accent-color, because browsers
+ * darken a native accent-tinted slider on hover and drag. The filled part of
+ * the track comes from --fill (0%–100%), set inline from the value.
+ */
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.25rem;
+  background: transparent;
+  cursor: pointer;
+  --fill: 0%;
+  --range-rest: var(--progress-track);
+  --range-track: linear-gradient(to right, var(--accent-color) 0 var(--fill), var(--range-rest) var(--fill) 100%);
+}
+
+/* Hover and drag tint the empty part of the track with the accent. */
+.range-slider:hover,
+.range-slider:active {
+  --range-rest: color-mix(in oklch, var(--accent-color) 12%, var(--progress-track));
+}
+
+.range-slider::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--range-track);
+}
+
+.range-slider::-moz-range-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--range-track);
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: calc((0.375rem - 1.125rem) / 2);
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-color);
+  transition: box-shadow 150ms ease;
+}
+
+.range-slider::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-color);
+  transition: box-shadow 150ms ease;
+}
+
+/* Hover and drag grow a soft halo in the same orange instead of darkening it. */
+.range-slider:hover::-webkit-slider-thumb,
+.range-slider:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px var(--accent-color-soft);
+}
+
+.range-slider:hover::-moz-range-thumb,
+.range-slider:active::-moz-range-thumb {
+  box-shadow: 0 0 0 6px var(--accent-color-soft);
+}
+
+.range-slider:focus-visible {
+  outline: none;
+}
+
+.range-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px var(--page-bg),
+    0 0 0 5px var(--accent-color);
+}
+
+.range-slider:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 3px var(--page-bg),
+    0 0 0 5px var(--accent-color);
+}
