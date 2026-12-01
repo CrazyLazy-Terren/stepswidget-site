@@ -11,10 +11,10 @@ import { lockScreenWidgets, type LockScreenWidget } from './lock-screen-widgets'
  * where a rectangular widget takes two. It advances on its own, and can be
  * swiped or picked from the dots.
  */
-const wallpaper = 'radial-gradient(120% 90% at 50% 0%, #4f6bd8 0%, #2b2f7a 45%, #120f2e 100%)'
+const wallpaper = 'radial-gradient(92% 110% at 50% 95%, #4f6bd8 0%, #2b2f7a 45%, #120f2e 100%)'
 
 const pages: string[][] = [
-  ['ring', 'number', 'chart'],
+  ['chart', 'ring', 'number'],
   ['goalplan', 'progress'],
   ['progress', 'ring', 'number'],
 ]

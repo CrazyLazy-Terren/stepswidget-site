@@ -548,7 +548,7 @@ export default function Home() {
       </PageSection>
       <PageSection paddingY="section">
         <div className="flex flex-col gap-12 md:flex-row md:items-center lg:gap-16">
-          <div className="w-full md:max-w-md md:flex-1 lg:max-w-xl">
+          <div className="w-full md:max-w-md md:flex-1 lg:max-w-lg">
             <LockScreenRow />
           </div>
           <dl className="grid flex-1 grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
