@@ -4,13 +4,14 @@ title: Install and set up
 metaTitle: Install and Set Up Steps Widget on iPhone
 description: Install Steps, allow Health access, set your daily goal, add a widget, and turn on goal reminders. About five minutes, start to finish.
 order: 1
-updated: 2026-11-22
+updated: 2026-12-03
 readingTime: 4 min read
 keywords:
   - Steps Widget setup
   - install steps widget iPhone
   - step counter widget setup
   - iPhone pedometer widget install
+  - Steps Widget languages
 ---
 
 Steps is free to download and shows no ads. Setup is four steps: install, allow Health access, set a daily goal, and add a widget. Goal reminders and every setting behind them are free — the optional subscription only changes how widgets look.
@@ -27,6 +28,40 @@ Steps is free to download and shows no ads. Setup is four steps: install, allow 
 An Apple Watch is **not required, but recommended**. iPhone counts steps on its own and the app reads them through Apple Health. A Watch is on your wrist, so it catches the walks your phone missed, delivers reminders as a tap, and lights up the stand dots in the rectangular widget — see [Apple Watch](/docs/widgets/apple-watch).
 
 Two features need a newer OS than the minimum: restyling your reminder messages with Apple Intelligence needs iOS 26, and Live Activities need a device with the Dynamic Island to show the compact view. Everything else works on iOS 18.6.
+
+## Which languages does the app support?
+
+The app is available in 10 languages. It follows your iPhone’s language automatically.
+
+| Language                | Name on the Home Screen |
+| ----------------------- | ----------------------- |
+| English                 | Steps                   |
+| German                  | Schritte                |
+| Spanish                 | Pasos                   |
+| French                  | Pas                     |
+| Japanese                | 歩数                    |
+| Korean                  | 걸음 수                 |
+| Polish                  | Kroki                   |
+| Portuguese (Brazil)     | Passos                  |
+| Chinese (Simplified)    | 步数                    |
+| Chinese (Traditional)   | 步數                    |
+
+The app's name changes with the language, so search the widget gallery for the name in your language. If your iPhone is set to a language not on the list, the app shows English.
+
+### How do I change the app’s language?
+
+You can run the app in a different language from the rest of your iPhone. The change happens in the iPhone Settings app, not inside the app:
+
+1. Open the iPhone **Settings** app.
+2. Scroll down and tap **Apps**, then find the app in the list. It appears under its name in your current language, such as **Steps** or **Pasos**.
+3. Tap **Language** under **Preferred Language**.
+4. Pick a language from the list.
+
+iOS closes the app and opens it again in the new language. Your widgets, goal, and settings stay as they were.
+
+> **Note:** The **Language** row only appears if your iPhone has more than one language added. If you don’t see it, go to **Settings** → **General** → **Language & Region**, tap **Add Language**, and add the language you want — you can keep your iPhone itself in its current language when asked.
+
+To go back, repeat the steps and choose the same language your iPhone uses.
 
 ## Step 1: Install and open once
 
@@ -56,7 +91,7 @@ The goal is the number everything else measures against: the progress ring in ev
 
 1. Touch and hold an empty area of the Home Screen until the icons jiggle.
 2. Tap **Edit** or the **customize icon** in iOS 27, then tap **Add Widget**.
-3. Search for **Steps**.
+3. Search for **Steps** (or the app’s name in your language — see [Which languages does the app support?](#which-languages-does-the-app-support)).
 4. Pick one of the widgets — **Steps Ring**, **Steps Timeline**, **Steps Prompt**, **Goal Progress**, **Steps Minimal**, **Walking Plan**, or **Side by Side**.
 5. Tap **Add Widget**, drag it into place, tap **Done**.
 
