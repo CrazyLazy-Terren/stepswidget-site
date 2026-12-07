@@ -4,9 +4,9 @@ import { ContentShell } from '../../content-shell'
 import { defaultOgImages, siteName } from '../../shared-metadata'
 import { JsonLd, absoluteUrl, applicationSchema, breadcrumbSchema, organizationId, organizationSchema } from '../../structured-data'
 
-const title = 'About - Steps Widget'
+const title = 'About Steps Widget: Making Apple Health Steps Useful'
 const description =
-  'Steps Widget puts the steps Apple Health already counts on every screen you look at, in a style that belongs there, and nudges you only when your day is heading short of your goal. Built solo, all on device.'
+  'Steps Widget puts the steps Apple Health already counts on every screen you look at, and nudges you only when your day is heading short of your goal.'
 
 export const metadata: Metadata = {
   title,

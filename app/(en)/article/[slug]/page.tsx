@@ -4,9 +4,10 @@ import { notFound } from 'next/navigation';
 import { ContentShell } from '../../../content-shell';
 import { ArticleJsonLd } from '../components/ArticleJsonLd';
 import { TagList } from '../components/TagList';
-import { BLOG_BASE_PATH, SITE_URL } from '../constants';
+import { BLOG_BASE_PATH } from '../constants';
 import { formatDate } from '../format';
 import { blog } from '../lib/blog-client';
+import { articleSchema, clampDescription, normalizeArticleHtml } from '../seo';
 import '../blog-content.css';
 
 // Rendered per request: articles change in BabyLoveGrowth, not at build time.
@@ -22,15 +23,17 @@ export async function generateMetadata({
   if (!article) {
     return {};
   }
-  const canonical = SITE_URL ? `${SITE_URL}${BLOG_BASE_PATH}/${article.slug}` : undefined;
+  // Relative, so it resolves against metadataBase even when NEXT_PUBLIC_SITE_URL is unset.
+  const canonical = `${BLOG_BASE_PATH}/${article.slug}`;
+  const description = clampDescription(article.meta_description);
   return {
     title: article.title,
-    description: article.meta_description,
-    alternates: canonical ? { canonical } : undefined,
+    description,
+    alternates: { canonical },
     openGraph: {
       type: 'article',
       title: article.title,
-      description: article.meta_description,
+      description,
       url: canonical,
       images: article.hero_image_url ? [{ url: article.hero_image_url }] : undefined,
       publishedTime: article.published_at,
@@ -52,7 +55,19 @@ export default async function ArticlePage({
 
   return (
     <ContentShell eyebrow="Article" title={article.title} description={article.meta_description}>
-      <ArticleJsonLd data={article.jsonLd} />
+      <ArticleJsonLd
+        data={
+          article.jsonLd ??
+          articleSchema({
+            path: `${BLOG_BASE_PATH}/${article.slug}`,
+            title: article.title,
+            description: article.meta_description,
+            image: article.hero_image_url || undefined,
+            publishedAt: article.published_at,
+            updatedAt: article.updated_at,
+          })
+        }
+      />
       <ArticleJsonLd data={article.faqJsonLd} />
 
       <article className="mx-auto max-w-3xl">
@@ -64,7 +79,7 @@ export default async function ArticlePage({
           <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
         </div>
 
-        <div className="blog-content mt-8" dangerouslySetInnerHTML={{ __html: article.content_html }} />
+        <div className="blog-content mt-8" dangerouslySetInnerHTML={{ __html: normalizeArticleHtml(article.content_html) }} />
 
         <footer className="mt-12 border-t border-[color:var(--border)] pt-6">
           <TagList keywords={[article.seedKeyword ?? '', ...article.keywords]} />

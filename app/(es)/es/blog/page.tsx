@@ -50,7 +50,7 @@ function PostCard({ post }: { post: BlogPost }) {
   )
 }
 
-const title = 'Blog - Steps Widget'
+const title = 'Guías para contar pasos y caminar - Blog de Steps Widget'
 const description =
   'Guías, consejos y artículos sobre widgets de pasos para iPhone, pantalla de bloqueo, recordatorios de movimiento, Apple Health y Apple Watch.'
 

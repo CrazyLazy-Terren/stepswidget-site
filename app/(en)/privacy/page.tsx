@@ -13,9 +13,9 @@ import {
   websiteId,
 } from "../../structured-data";
 
-const title = "Privacy Policy - Steps Widget";
+const title = "Privacy Policy - Steps Widget for iPhone and Apple Watch";
 const description =
-  "Privacy Policy for Steps Widget by CrazyLazy OU, a private step counter widget for iPhone and Apple Watch.";
+  "Privacy Policy for Steps Widget by CrazyLazy OU, a private step counter widget for iPhone and Apple Watch: what data the app uses and how it is handled.";
 
 export const metadata: Metadata = {
   title,

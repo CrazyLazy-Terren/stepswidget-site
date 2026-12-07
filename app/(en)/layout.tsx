@@ -3,7 +3,7 @@ import { SearchDialog } from '../search-dialog'
 import { defaultOgImages, siteName, siteUrl } from '../shared-metadata'
 import { SiteDocument, baseMetadata } from '../site-document'
 
-const title = 'Steps Widget - See Your Steps, Get a Gentle Nudge on iPhone and Apple Watch'
+const title = 'Steps Widget: See Your Steps on iPhone and Apple Watch'
 const description =
   'A daily movement companion for iPhone, Apple Watch, and Mac. Your Apple Health steps at a glance, with on-device nudges only when needed. No account required.'
 const shareDescription =

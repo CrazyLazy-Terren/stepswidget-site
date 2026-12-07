@@ -2,7 +2,7 @@
 slug: share-a-style
 title: Sharing a photo style
 metaTitle: Share a Photo Widget Style as an Image with Steps Widget
-description: Send a photo style to a friend as an image with a QR code, and import one you receive in a single tap.
+description: Send a photo widget style to a friend as an image with a QR code, and import a style someone sends you in a single tap, ready to use on your Home Screen.
 order: 4
 updated: 2026-09-26
 readingTime: 2 min read

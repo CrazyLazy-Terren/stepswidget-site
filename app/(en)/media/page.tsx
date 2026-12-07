@@ -9,13 +9,16 @@ import { NEW_ARTICLE_BASE_PATH, getAllArticles, log, postDate } from '../newarti
 // Rendered per request: both sources change outside the build.
 export const dynamic = 'force-dynamic';
 
-const title = 'Media';
-const description = 'Every article published on the site, from both of our article sources, in one place.';
+const title = 'All Articles on Walking and Step Tracking - Steps Widget';
+const description =
+  'Every walking and step-tracking article published on the Steps Widget site, from both of our article sources, collected in one place for easy browsing.';
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/media' },
+  // Without its own, the page inherits the home page's og:url.
+  openGraph: { title, description, url: '/media', type: 'website' },
 };
 
 type MediaItem = {

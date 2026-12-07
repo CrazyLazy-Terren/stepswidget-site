@@ -2,7 +2,7 @@
 slug: connect-apple-health
 title: Connect Apple Health
 metaTitle: Connect Steps Widget to Apple Health on iPhone
-description: The read-only Health types Steps requests, how to grant access after declining, how to see which devices counted your steps, and the switches step counting depends on.
+description: The read-only Health data the app requests, how to grant access after declining, which devices counted your steps, and the settings step counting needs.
 order: 2
 updated: 2026-11-22
 readingTime: 5 min read

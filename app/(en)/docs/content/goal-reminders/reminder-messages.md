@@ -2,7 +2,7 @@
 slug: reminder-messages
 title: Reminder messages
 metaTitle: Write Your Own Goal Reminder Messages in Steps Widget
-description: Edit every reminder title and message in your own words, rotate several phrasings, keep the live numbers with placeholders, and restyle the lot on device with Apple Intelligence.
+description: Write every reminder in your own words, rotate several phrasings, keep live numbers with placeholders, and restyle them on device with Apple Intelligence.
 order: 2
 updated: 2026-11-22
 readingTime: 5 min read

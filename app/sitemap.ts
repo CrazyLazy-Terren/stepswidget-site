@@ -3,8 +3,53 @@ import { headers } from 'next/headers'
 import { getBlogPosts } from './(en)/blog/posts'
 import { getEsBlogPosts } from './(es)/es/blog/posts'
 import { docPath, getDocTree, getDocs } from './(en)/docs/docs'
+import { BLOG_BASE_PATH } from './(en)/article/constants'
+import { blog } from './(en)/article/lib/blog-client'
+import { NEW_ARTICLE_BASE_PATH, getAllArticles, postDate } from './(en)/newarticle/store'
 
 export const dynamic = 'force-dynamic'
+
+/** A valid date, or none: provider timestamps are sometimes missing or malformed. */
+function lastModified(...values: (string | undefined)[]): Date | undefined {
+  for (const value of values) {
+    const date = value ? new Date(value) : undefined
+    if (date && !Number.isNaN(date.getTime())) return date
+  }
+  return undefined
+}
+
+/**
+ * Articles published through BabyLoveGrowth and the postarticle webhook. Both
+ * come from outside services, so a failure there drops these entries instead
+ * of failing the whole sitemap.
+ */
+async function articleUrls(baseUrl: string): Promise<MetadataRoute.Sitemap> {
+  const [external, webhook] = await Promise.all([
+    blog.getSitemapEntries().catch((error) => {
+      console.error('[sitemap] BabyLoveGrowth articles unavailable', error)
+      return []
+    }),
+    getAllArticles().catch((error) => {
+      console.error('[sitemap] newarticle articles unavailable', error)
+      return []
+    }),
+  ])
+
+  return [
+    ...external.map((entry) => ({
+      url: `${baseUrl}${BLOG_BASE_PATH}/${entry.slug}`,
+      lastModified: lastModified(entry.updated_at, entry.published_at),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    ...webhook.map((article) => ({
+      url: `${baseUrl}${NEW_ARTICLE_BASE_PATH}/${article.slug}`,
+      lastModified: lastModified(postDate(article)),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ]
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const headersList = await headers()
@@ -119,6 +164,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
 
     {
+      url: `${baseUrl}${BLOG_BASE_PATH}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}${NEW_ARTICLE_BASE_PATH}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.5,
+    },
+    {
       url: `${baseUrl}/privacy`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
@@ -132,5 +189,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
-  return [...staticUrls, ...docSectionUrls, ...docUrls, ...blogUrls, ...esBlogUrls]
+  return [...staticUrls, ...docSectionUrls, ...docUrls, ...blogUrls, ...esBlogUrls, ...(await articleUrls(baseUrl))]
 }

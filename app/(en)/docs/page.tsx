@@ -6,7 +6,7 @@ import { JsonLd, absoluteUrl, applicationId, applicationSchema, breadcrumbSchema
 import { docPath, getDocTree, getDocs, getDocsLastUpdated } from './docs'
 import { DocsShell } from './docs-shell'
 
-const title = 'Documentation - Steps Widget'
+const title = 'Steps Widget Documentation: Setup, Widgets and Reminders'
 const description =
   'Documentation for Steps Widget: setup, Apple Health access, the on-device goal reminder model, every widget, Apple Watch, and troubleshooting.'
 

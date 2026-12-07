@@ -2,7 +2,7 @@
 slug: walking-plan
 title: Walking Plan
 metaTitle: Walking Plan: Build Up to a Step Goal in Stages
-description: Pick what you are walking for and the app sets a target, splits the climb into stages, and moves your daily goal up as you hit it. How stages, skip days, and the 66-day habit work.
+description: Pick what you are walking for and the app sets a target, splits it into stages, and raises your daily goal as you hit it. Covers skip days and the 66-day habit.
 order: 4
 updated: 2026-11-14
 readingTime: 6 min read

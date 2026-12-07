@@ -1,7 +1,7 @@
 ---
 title: 'What Makes a Step Widget Look Good on Your Home Screen?'
 metaTitle: 'Aesthetic Step Widget Design for Your Home Screen | Steps Widget'
-description: A step widget looks good when it fits the screen around it, not when it shows the most data. See the five design choices that make it belong, with real Home Screen examples.
+description: A step widget looks good when it fits the screen around it, not when it shows the most data. Five design choices that make it belong, with real examples.
 date: '2026-11-24'
 updated: '2026-11-24'
 slug: what-makes-a-step-widget-look-good

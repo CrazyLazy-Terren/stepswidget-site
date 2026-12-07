@@ -9,8 +9,11 @@ import { NEW_ARTICLE_BASE_PATH, getAllArticles, postDate } from './store';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Articles',
-  description: 'Latest articles, guides, and updates.',
+  title: 'More Walking and Step Guides - Steps Widget',
+  description:
+    'More guides on daily steps: Apple Watch faces and complications, step goals, and getting the most from the step data Apple Health already collects.',
+  alternates: { canonical: NEW_ARTICLE_BASE_PATH },
+  openGraph: { url: NEW_ARTICLE_BASE_PATH, type: 'website' },
 };
 
 export default async function NewArticleIndexPage() {

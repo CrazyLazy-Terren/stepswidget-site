@@ -2,7 +2,7 @@
 slug: widget-gallery
 title: The widget gallery
 metaTitle: Every Steps Widget for iPhone Home and Lock Screen
-description: Every Steps widget — Steps Ring, Timeline, Prompt, Goal Progress, Minimal, Walking Plan, Side by Side, and the Lock Screen accessories — plus how adaptive refresh keeps them current.
+description: Every Home and Lock Screen widget the app offers, from Steps Ring and Timeline to Walking Plan and Side by Side, and how adaptive refresh keeps them current.
 order: 1
 updated: 2026-11-22
 readingTime: 6 min read

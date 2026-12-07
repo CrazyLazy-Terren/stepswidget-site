@@ -14,9 +14,9 @@ import { SiteLogo, SiteNav } from '@/app/site-nav'
 import { defaultOgImages, siteName, siteUrl } from '@/app/shared-metadata'
 import { JsonLd, applicationSchema, faqSchema, organizationSchema, websiteSchema, websiteId, type FaqEntry } from '@/app/structured-data'
 
-const title = 'Steps Widget: ve tus pasos y recibe un aviso amable en iPhone y Apple Watch'
+const title = 'Steps Widget: ve tus pasos en iPhone y Apple Watch'
 const description =
-  'Ve tus pasos, recibe un aviso amable y muévete un poco más cada día. Widgets de pasos para iPhone, Apple Watch y Mac, con recordatorios en el momento justo, no cada hora. Sin planes de entrenamiento, sin cuenta.'
+  'Ve tus pasos y recibe un aviso amable para moverte más cada día. Widgets de pasos para iPhone, Apple Watch y Mac. Sin planes de entrenamiento, sin cuenta.'
 const shareDescription =
   'Sin planes de entrenamiento ni contar calorías. Solo tus pasos a la vista y un aviso amable en el momento justo. Muévete un poco más cada día.'
 const pageUrl = `${siteUrl}/es`

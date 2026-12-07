@@ -17,7 +17,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: `Articles tagged “${slug}”` };
+  const canonical = `${BLOG_BASE_PATH}/tag/${slug}`;
+  return {
+    title: `Articles tagged “${slug}” - Steps Widget`,
+    description: `Steps Widget articles tagged “${slug}”.`,
+    alternates: { canonical },
+    openGraph: { url: canonical, type: 'website' },
+    // Tags mostly hold one or two articles, so each tag page is a near copy of
+    // the articles it lists. Keep them out of the index; links still count.
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function TagPage({

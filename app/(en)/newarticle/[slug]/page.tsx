@@ -3,8 +3,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ContentShell } from '../../../content-shell';
-import { SITE_URL } from '../../article/constants';
+import { ArticleJsonLd } from '../../article/components/ArticleJsonLd';
 import { formatDate } from '../../article/format';
+import { articleSchema, clampDescription, normalizeArticleHtml } from '../../article/seo';
 import { NEW_ARTICLE_BASE_PATH, getArticle, isPublished, postDate } from '../store';
 import '../../article/blog-content.css';
 
@@ -21,17 +22,19 @@ export async function generateMetadata({
   if (!article || !isPublished(article)) {
     return {};
   }
-  const canonical = SITE_URL ? `${SITE_URL}${NEW_ARTICLE_BASE_PATH}/${article.slug}` : undefined;
+  // Relative, so it resolves against metadataBase even when NEXT_PUBLIC_SITE_URL is unset.
+  const canonical = `${NEW_ARTICLE_BASE_PATH}/${article.slug}`;
+  const description = clampDescription(article.meta_description);
   return {
     title: article.title,
-    description: article.meta_description,
+    description,
     keywords: article.tags,
     authors: article.author ? [{ name: article.author }] : undefined,
-    alternates: canonical ? { canonical } : undefined,
+    alternates: { canonical },
     openGraph: {
       type: 'article',
       title: article.title,
-      description: article.meta_description,
+      description,
       url: canonical,
       images: article.image_url ? [{ url: article.image_url, alt: article.alt_text }] : undefined,
       publishedTime: postDate(article),
@@ -54,6 +57,16 @@ export default async function NewArticlePage({
 
   return (
     <ContentShell eyebrow="Article" title={article.title} description={article.meta_description ?? ''}>
+      <ArticleJsonLd
+        data={articleSchema({
+          path: `${NEW_ARTICLE_BASE_PATH}/${article.slug}`,
+          title: article.title,
+          description: article.meta_description,
+          image: article.image_url,
+          publishedAt: postDate(article),
+          author: article.author,
+        })}
+      />
       <article className="mx-auto max-w-3xl">
         <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-subtle)]">
           <Link href={NEW_ARTICLE_BASE_PATH} className="font-medium text-[var(--text-muted)] transition hover:text-[var(--text-strong)]">
@@ -75,7 +88,7 @@ export default async function NewArticlePage({
           </div>
         ) : null}
 
-        <div className="blog-content mt-8" dangerouslySetInnerHTML={{ __html: article.content_html }} />
+        <div className="blog-content mt-8" dangerouslySetInnerHTML={{ __html: normalizeArticleHtml(article.content_html) }} />
 
         {article.tags && article.tags.length > 0 ? (
           <footer className="mt-12 flex flex-wrap gap-2 border-t border-[color:var(--border)] pt-6">

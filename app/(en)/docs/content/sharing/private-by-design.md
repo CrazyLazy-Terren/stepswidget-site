@@ -2,7 +2,7 @@
 slug: private-by-design
 title: Private by design
 metaTitle: How Step Sharing Stays Private in Steps Widget
-description: Your steps go only to the people you choose, and nobody else can read them, including us.
+description: Your steps go only to the people you choose, and nobody else can read them, including us. No public profile, no search, no leaderboard, sealed on your iPhone.
 order: 2
 updated: 2026-10-25
 readingTime: 2 min read

@@ -8,9 +8,9 @@ import { StepGoalCalculator } from './calculator'
 import { calculatorFaq } from './goals'
 
 const path = '/tools/step-goal-calculator'
-const title = 'Step Goal Calculator: How Many Steps a Day for Your Goal | Steps Widget'
+const title = 'Step Goal Calculator: How Many Steps a Day Do You Need?'
 const description =
-  'Work out how many steps a day you need to lose weight, keep it off, live longer, protect your heart, lift your mood, or recover after surgery, with a week-by-week plan to build up to it.'
+  'Work out how many steps a day you need to lose weight, live longer, protect your heart or lift your mood, with a week-by-week plan to build up to it.'
 
 export const metadata: Metadata = {
   title,
