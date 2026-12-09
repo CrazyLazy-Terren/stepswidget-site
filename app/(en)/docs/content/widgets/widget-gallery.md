@@ -11,7 +11,8 @@ keywords:
   - home screen widget steps
   - lock screen step widget
   - widget sizes iOS
-image: /assets/steps-widget-grid.png
+image: /assets/widget-wall.webp
+imageMobile: /assets/widget-wall-mobile.webp
 ---
 
 Steps ships seven Home Screen widgets and four accessory widgets for the Lock Screen and Apple Watch. They all read the same Apple Health data and the same [daily goal](/docs/getting-started/set-your-daily-goal), so they never disagree with each other.

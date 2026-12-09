@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image, { getImageProps } from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import ReactMarkdown from 'react-markdown'
@@ -25,6 +25,35 @@ import { DocFeedback } from '../../doc-feedback'
 import { docMarkdownComponents, extractToc } from '../../doc-markdown'
 import { docPath, getDoc, getDocNeighbours, getDocs } from '../../docs'
 import { DocsBreadcrumb, DocsShell } from '../../docs-shell'
+
+/**
+ * The doc's header illustration. With a mobile crop, phones get the square
+ * image through <picture> (only the matching source downloads); without one,
+ * every width gets the 3:2 image.
+ */
+function DocIllustration({ src, mobileSrc, alt }: { src: string; mobileSrc?: string; alt: string }) {
+  const common = { alt, sizes: '(max-width: 1024px) 100vw, 720px' }
+
+  if (!mobileSrc) {
+    return <Image {...common} alt={alt} src={src} width={900} height={600} className="h-auto w-full object-cover" preload />
+  }
+
+  const {
+    props: { srcSet: desktop },
+  } = getImageProps({ ...common, src, width: 900, height: 600 })
+  const {
+    props: { srcSet: mobile, ...rest },
+  } = getImageProps({ ...common, src: mobileSrc, width: 600, height: 600, fetchPriority: 'high', loading: 'eager' })
+
+  return (
+    <picture>
+      <source media="(min-width: 640px)" srcSet={desktop ?? src} width={900} height={600} />
+      {/* Unoptimized images (dev) come back without a srcSet; the plain path still art-directs. */}
+      <source srcSet={mobile ?? mobileSrc} />
+      <img {...rest} alt={alt} className="h-auto w-full object-cover" />
+    </picture>
+  )
+}
 
 type DocPageProps = {
   params: Promise<{
@@ -171,15 +200,7 @@ export default async function DocPage({ params }: DocPageProps) {
 
             {doc.image && (
               <div className="mt-8 overflow-hidden rounded-lg">
-                <Image
-                  src={doc.image}
-                  alt={`${doc.title} illustration`}
-                  width={900}
-                  height={600}
-                  sizes="(max-width: 1024px) 100vw, 720px"
-                  className="h-auto w-full object-cover"
-                  priority
-                />
+                <DocIllustration src={doc.image} mobileSrc={doc.imageMobile} alt={`${doc.title} illustration`} />
               </div>
             )}
 

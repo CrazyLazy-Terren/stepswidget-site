@@ -48,6 +48,8 @@ export type Doc = {
   keywords: string[]
   /** Optional illustration; docs read fine without one. */
   image?: string
+  /** Optional square crop of `image` for phones; falls back to `image`. */
+  imageMobile?: string
   content: string
 }
 
@@ -141,6 +143,7 @@ function parseDocFile(section: DocSection, filename: string): Doc {
     readingTime: getString(frontMatter, 'readingTime', label),
     keywords: getStringList(frontMatter, 'keywords', label),
     image: getOptionalString(frontMatter, 'image'),
+    imageMobile: getOptionalString(frontMatter, 'imageMobile'),
     content: body,
   }
 }

@@ -11,6 +11,7 @@
     "compress-images": "node scripts/compress-images.mjs",
     "widgets:pick": "node scripts/widget-picker.mjs",
     "widgets:auto": "node scripts/pick-widget-tiles.mjs",
+    "widgets:wall": "node scripts/build-widget-wall.mjs",
     "widgets:lock": "node scripts/lock-screen-widgets.mjs"
   },
   "dependencies": {

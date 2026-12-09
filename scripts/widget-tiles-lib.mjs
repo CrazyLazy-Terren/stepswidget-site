@@ -55,8 +55,9 @@ export function readCurrentGrid() {
 }
 
 /**
- * Writes the wall: WebPs into public/assets/widgets/ and the tile list into
- * app/widget-tiles.ts.
+ * Writes the wall: WebPs into public/assets/widgets/, the tile list into
+ * app/widget-tiles.ts, and the wall images built from them (see
+ * `writeWallImages`).
  *
  * `picks` is `{ key, type, row, col }` per cell. The list is in grid order, row
  * by row, so the array order is the order the 6-column wall shows them in; no
@@ -105,5 +106,59 @@ ${lines.join('\n')}
 `
   const listFile = 'app/widget-tiles.ts'
   if (!fs.existsSync(listFile) || fs.readFileSync(listFile, 'utf8') !== list) fs.writeFileSync(listFile, list)
+  await writeWallImages(ordered.map((p) => p.key))
   return ordered.length
+}
+
+/*
+ * The wall as still images, for the widget gallery doc's header (and its
+ * social preview): the whole 6×4 wall at 3:2 for desktop, and its top-left
+ * 3×3 as a square for phones. Light renders on the light page background,
+ * laid out like the live wall: the list fills the grid row by row.
+ *
+ * No side padding: the outer tiles touch the left and right edges, so the
+ * wall lines up with the text column. The canvas is as wide as the grid and
+ * as tall as the output's aspect ratio needs; any height left over is split
+ * above and below.
+ */
+const wallTile = 504
+const wallGap = 48
+const wallBackground = '#f2f1ec' // --background in the light theme (app/globals.css)
+
+export const wallImages = [
+  { file: 'public/assets/widget-wall.webp', columns: 6, rows: 4, out: [1800, 1200] },
+  { file: 'public/assets/widget-wall-mobile.webp', columns: 3, rows: 3, out: [1200, 1200] },
+]
+
+/** Builds both wall images from tile keys in grid order (`public/assets/widgets/<key>-light.webp`). */
+export async function writeWallImages(keys) {
+  for (const image of wallImages) {
+    const width = image.columns * wallTile + (image.columns - 1) * wallGap
+    const gridHeight = image.rows * wallTile + (image.rows - 1) * wallGap
+    const height = Math.max(gridHeight, Math.round((width * image.out[1]) / image.out[0]))
+    const left = 0
+    const top = (height - gridHeight) / 2
+
+    const composites = []
+    for (let row = 0; row < image.rows; row++) {
+      for (let col = 0; col < image.columns; col++) {
+        // Positions on the 6-column wall, so the mobile crop is its top-left corner.
+        const key = keys[row * columns + col]
+        if (!key) continue
+        composites.push({
+          input: await sharp(`public/assets/widgets/${key}-light.webp`).resize(wallTile, wallTile, { fit: 'contain', background: '#0000' }).toBuffer(),
+          left: Math.round(left + col * (wallTile + wallGap)),
+          top: Math.round(top + row * (wallTile + wallGap)),
+        })
+      }
+    }
+
+    const canvas = await sharp({ create: { width, height, channels: 3, background: wallBackground } })
+      .composite(composites)
+      .png()
+      .toBuffer()
+    const webp = await sharp(canvas).resize(...image.out, { fit: 'fill' }).webp({ quality: 86, effort: 6 }).toBuffer()
+    // Unchanged picks leave the file alone, so the dev server has nothing to reload.
+    if (!fs.existsSync(image.file) || !fs.readFileSync(image.file).equals(webp)) fs.writeFileSync(image.file, webp)
+  }
 }
