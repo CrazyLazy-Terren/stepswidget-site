@@ -1,0 +1,388 @@
+/*
+ * The Christmas landing page is built for a phone. page.tsx picks the layout
+ * from the user agent: a phone gets PhonePage, the page on its own, full
+ * screen. Anything else gets FramedPage: the stage fills the window, an iPhone
+ * frame sits in the middle, and its screen is its own scroll container so the
+ * page scrolls inside the phone.
+ *
+ * Screen geometry is measured from the frame image (1470×3000): the opening
+ * is 1320×2868 at (75, 66) with a ~190px corner, bled 4px under the bezel on
+ * every side, as in app/iphone-mockup.tsx.
+ */
+
+.stage {
+  --x-bg: #0b1915;
+  --x-bg-raised: #10241e;
+  --x-card: rgb(255 255 255 / 0.05);
+  --x-card-border: rgb(255 255 255 / 0.09);
+  --x-text: #f6f1e7;
+  --x-muted: rgb(246 241 231 / 0.7);
+  --x-subtle: rgb(246 241 231 / 0.5);
+  --x-red: #e5404f;
+  --x-gold: #f3c76b;
+  --x-green: #61c98e;
+
+  position: relative;
+  min-height: 100dvh;
+  color: var(--x-text);
+  background: var(--x-bg);
+  color-scheme: dark;
+}
+
+/* The page always sits on a dark ground, so always show the white badge. */
+.stage :global(.app-store-badge-black) {
+  display: none;
+}
+
+.stage :global(.app-store-badge-white) {
+  display: block;
+}
+
+.screen {
+  position: relative;
+  /* Named so the frame's top fade can paint the same background (see .statusBar::before). */
+  --x-screen-bg:
+    var(--x-screen-top, none), radial-gradient(120% 60% at 50% 0%, #17362c 0%, transparent 70%),
+    linear-gradient(180deg, var(--x-bg) 0%, var(--x-screen-end, #0a1512) 100%);
+  background: var(--x-screen-bg);
+}
+
+/*
+ * At the top of the page, Safari on iOS 26 doesn't draw the page under the
+ * status bar: it fills that strip with the html background, flat --x-bg. So on
+ * a phone the page starts and ends on that same flat colour, the glow rising
+ * in below it, and the strip reads as part of the page rather than a block.
+ */
+.phone {
+  --x-screen-top: linear-gradient(180deg, var(--x-bg) 0, transparent 160px);
+  --x-screen-end: var(--x-bg);
+}
+
+/* PhonePage */
+.content {
+  position: relative;
+  z-index: 1;
+  /* The page fills the whole screen (viewport-fit=cover); the words stay clear
+     of the clock, the notch and the home bar. */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/*
+ * Falling snow in three depths, small and slow at the back, big and quick at
+ * the front. Each depth is one large, oddly sized tile with a handful of
+ * flakes scattered in it (seeded, so the page is the same on every load), so
+ * the repeat is hard to spot. The two front depths also sway, each on its own
+ * rhythm. Every depth moves a whole number of tiles per loop, so the loop has
+ * no seam. Purely decorative.
+ *
+ * It is the page's background layer: behind the whole page on a phone, and
+ * filling the screen inside the desktop frame, where the page scrolls over it.
+ *
+ * Not position: fixed on a phone: Safari 26 treats a fixed element touching
+ * the top or bottom edge as a header or footer and paints a solid strip of its
+ * colour under the status bar and the toolbar, cutting the page off there.
+ */
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(circle at 149px 466px, rgb(255 255 255 / 0.69) 0 1px, transparent 1px),
+    radial-gradient(circle at 6px 68px, rgb(255 255 255 / 0.63) 0 0.9px, transparent 0.9px),
+    radial-gradient(circle at 143px 322px, rgb(255 255 255 / 0.65) 0 1px, transparent 1px),
+    radial-gradient(circle at 33px 446px, rgb(255 255 255 / 0.72) 0 1px, transparent 1px),
+    radial-gradient(circle at 362px 333px, rgb(255 255 255 / 0.7) 0 1.1px, transparent 1.1px),
+    radial-gradient(circle at 27px 225px, rgb(255 255 255 / 0.55) 0 1.1px, transparent 1.1px),
+    radial-gradient(circle at 184px 113px, rgb(255 255 255 / 0.63) 0 1.1px, transparent 1.1px),
+    radial-gradient(circle at 410px 179px, rgb(255 255 255 / 0.72) 0 0.9px, transparent 0.9px),
+    radial-gradient(circle at 448px 458px, rgb(255 255 255 / 0.65) 0 1.1px, transparent 1.1px),
+    radial-gradient(circle at 138px 12px, rgb(255 255 255 / 0.7) 0 0.8px, transparent 0.8px),
+    radial-gradient(circle at 223px 388px, rgb(255 255 255 / 0.67) 0 1px, transparent 1px),
+    radial-gradient(circle at 148px 195px, rgb(255 255 255 / 0.65) 0 1.1px, transparent 1.1px),
+    radial-gradient(circle at 36px 325px, rgb(255 255 255 / 0.77) 0 0.9px, transparent 0.9px);
+  background-size: 457px 509px;
+  animation: snow-far 150s linear infinite;
+}
+
+/* Wider than the layer, so swaying never shows an empty edge. */
+.snow::before,
+.snow::after {
+  content: '';
+  position: absolute;
+  inset: 0 -24px;
+}
+
+.snow::before {
+  background-image:
+    radial-gradient(circle at 55px 324px, rgb(255 255 255 / 0.84) 0 1.5px, transparent 1.5px),
+    radial-gradient(circle at 290px 5px, rgb(255 255 255 / 0.85) 0 1.7px, transparent 1.7px),
+    radial-gradient(circle at 413px 508px, rgb(255 255 255 / 0.86) 0 1.4px, transparent 1.4px),
+    radial-gradient(circle at 252px 401px, rgb(255 255 255 / 0.75) 0 1.3px, transparent 1.3px),
+    radial-gradient(circle at 28px 614px, rgb(255 255 255 / 0.74) 0 1.6px, transparent 1.6px),
+    radial-gradient(circle at 454px 663px, rgb(255 255 255 / 0.74) 0 1.8px, transparent 1.8px),
+    radial-gradient(circle at 27px 461px, rgb(255 255 255 / 0.7) 0 1.8px, transparent 1.8px),
+    radial-gradient(circle at 65px 46px, rgb(255 255 255 / 0.76) 0 1.5px, transparent 1.5px),
+    radial-gradient(circle at 316px 597px, rgb(255 255 255 / 0.82) 0 1.7px, transparent 1.7px),
+    radial-gradient(circle at 45px 157px, rgb(255 255 255 / 0.86) 0 1.6px, transparent 1.6px);
+  background-size: 613px 677px;
+  animation:
+    snow-mid 150s linear infinite,
+    snow-sway 7s ease-in-out infinite alternate;
+}
+
+.snow::after {
+  background-image:
+    radial-gradient(circle at 138px 568px, rgb(255 255 255 / 0.93) 0 2.3px, transparent 2.3px),
+    radial-gradient(circle at 786px 279px, rgb(255 255 255 / 0.92) 0 2.8px, transparent 2.8px),
+    radial-gradient(circle at 293px 746px, rgb(255 255 255 / 0.92) 0 2px, transparent 2px),
+    radial-gradient(circle at 424px 113px, rgb(255 255 255 / 0.9) 0 2.5px, transparent 2.5px),
+    radial-gradient(circle at 233px 112px, rgb(255 255 255 / 0.84) 0 2.5px, transparent 2.5px),
+    radial-gradient(circle at 577px 858px, rgb(255 255 255 / 0.82) 0 2.8px, transparent 2.8px),
+    radial-gradient(circle at 695px 71px, rgb(255 255 255 / 0.88) 0 2px, transparent 2px);
+  background-size: 811px 887px;
+  animation:
+    snow-near 150s linear infinite,
+    snow-sway 5.3s ease-in-out -2s infinite alternate-reverse;
+}
+
+@keyframes snow-far {
+  to {
+    background-position: -457px 1018px;
+  }
+}
+@keyframes snow-mid {
+  to {
+    background-position: 613px 2031px;
+  }
+}
+@keyframes snow-near {
+  to {
+    background-position: -811px 2661px;
+  }
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow,
+  .snow::before,
+  .snow::after {
+    animation: none;
+  }
+}
+
+/* FramedPage */
+.desk {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(38% 60% at 50% 50%, #2c5e4b 0%, #173a2e 45%, transparent 75%),
+    radial-gradient(40% 40% at 15% 85%, rgb(229 64 79 / 0.16) 0%, transparent 70%),
+    radial-gradient(40% 40% at 88% 12%, rgb(243 199 107 / 0.1) 0%, transparent 70%), #07110e;
+}
+
+.device {
+  position: relative;
+  z-index: 1;
+  height: min(92dvh, 940px);
+  aspect-ratio: 1470 / 3000;
+  /* A hairline rim light so the black bezel separates from the dark stage. */
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.45)) drop-shadow(0 40px 60px rgb(0 0 0 / 0.55));
+}
+
+.framedScreen {
+  position: absolute;
+  left: 4.8299%;
+  top: 2.0667%;
+  width: 90.3401%;
+  height: 95.8667%;
+  border-radius: 14.6084% / 6.7455%;
+  overflow: hidden;
+  container-type: size;
+}
+
+/*
+ * The page fills the whole screen and scrolls under the status bar and the
+ * home indicator, as it does on a phone. At rest it starts below the status
+ * bar (5.65cqh) and ends above the home indicator strip (3.56cqh).
+ */
+.framedContent {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 5.65cqh 0 3.56cqh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.framedContent::-webkit-scrollbar {
+  display: none;
+}
+
+.framedSnow {
+  position: absolute;
+  inset: 0;
+}
+
+.frame {
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+/*
+ * The status bar and home indicator float over the page with nothing behind
+ * them. Keep masks and blurs off the page itself: a mask on the scroll area
+ * cuts the notification's glass off from the background behind it.
+ */
+.statusBar,
+.homeBar {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* 54pt of the 956pt display, with the time and icons either side of the island. */
+.statusBar {
+  top: 0;
+  justify-content: space-between;
+  height: 5.65cqh;
+  padding: 0.6cqh 8.5cqw 0 10.5cqw;
+  font-size: 3.9cqw;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/*
+ * The top fade: a strip of the screen's own background over the page, solid at
+ * the top and clear at its foot, so the page fades out under the clock. Sized
+ * to the whole screen so it lines up exactly with the background behind it.
+ * An overlay rather than a mask on the page, which would break the glass.
+ */
+.statusBar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 9cqh;
+  pointer-events: none;
+  background: var(--x-screen-bg);
+  background-size: 100% 100cqh;
+  mask-image: linear-gradient(180deg, #000 50%, transparent);
+}
+
+/* The bottom safe area: 34pt of the 956pt display, with the indicator in it. */
+.homeBar {
+  bottom: 0;
+  justify-content: center;
+  height: 3.56cqh;
+}
+
+.homeIndicator {
+  width: 31%;
+  height: 0.55cqh;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+}
+
+.aside {
+  position: absolute;
+  left: max(4vw, calc(50% - 580px));
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  width: min(320px, calc(50% - 260px));
+  flex-direction: column;
+  gap: 1.25rem;
+  transform: translateY(-50%);
+}
+
+/* A window too narrow for the QR code beside the phone (an iPad in portrait) shows just the phone. */
+@media (max-width: 1023px) {
+  .aside {
+    display: none;
+  }
+}
+
+/* The site tokens the shared StyleScreens captions read, in this page's palette. */
+.siteTokens {
+  --text-strong: var(--x-text);
+  --text-muted: var(--x-muted);
+  --accent-color: var(--x-gold);
+}
+
+/*
+ * Liquid-glass surface for the notification mockup: the page shows through,
+ * blurred and brightened, inside a rim that catches the light.
+ */
+.glassEffect {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.08));
+  -webkit-backdrop-filter: blur(12px) saturate(1.8) brightness(1.1);
+  backdrop-filter: blur(12px) saturate(1.8) brightness(1.1);
+  box-shadow:
+    /* Light gathering just inside the edge, as in a thick pane of glass. */
+    inset 0 0 14px rgb(255 255 255 / 0.12),
+    inset 0 1px 1px rgb(255 255 255 / 0.25),
+    0 18px 40px -18px rgb(0 0 0 / 0.6);
+}
+
+/*
+ * The rim: a 1.5px gradient border, bright where light catches the top-left
+ * and bottom-right corners and nearly clear along the sides between. Cut out
+ * of a full-size layer with a mask, so it follows the rounded corners.
+ */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.75),
+    rgb(255 255 255 / 0.12) 30%,
+    rgb(255 255 255 / 0.04) 55%,
+    rgb(255 255 255 / 0.12) 75%,
+    rgb(255 255 255 / 0.5)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/*
+ * Safari on iPhone tints its top and bottom bars from the page itself: a fixed
+ * element against the edge, else the html/body background (it no longer reads
+ * theme-color). The site's html and body carry the site theme, so on this page
+ * both take the page's green, so any overscroll matches. Nothing on this page
+ * is fixed (see .snow), so the page itself shows under the bars.
+ */
+:global(html):has(.stage),
+:global(html):has(.stage) :global(body) {
+  background: #0b1915;
+}

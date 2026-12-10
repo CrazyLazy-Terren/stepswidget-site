@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   const q = searchParams.get('q')
   const type = searchParams.get('type') as 'all' | 'doc' | 'blog' | null
 
-  const allItems = getSearchIndex()
+  const allItems = await getSearchIndex()
 
   if (q) {
     const results = searchIndex(allItems, q, type ?? 'all')

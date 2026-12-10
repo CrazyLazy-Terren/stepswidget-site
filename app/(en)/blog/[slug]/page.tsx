@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { isValidElement, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from '../../../arrow'
+import { AppStoreButton } from '../../../app-store-button'
+import { ArrowLink, ArrowRight } from '../../../arrow'
 import { notFound } from 'next/navigation'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -20,6 +21,8 @@ import {
   absoluteUrl,
   applicationId,
   applicationSchema,
+  authorId,
+  authorSchema,
   breadcrumbSchema,
   countWords,
   faqSchema,
@@ -30,6 +33,7 @@ import {
   webPageSchema,
   websiteSchema,
 } from '../../../structured-data'
+import { extractTocEntries, getRelatedPosts, normalizeBlogHref, slugifyHeading } from '../blog-helpers'
 import { extractFaqEntries } from '../extract-faq'
 import { getBlogPost, getBlogPosts } from '../posts'
 import { DevHeroButton } from './dev-hero-button'
@@ -60,11 +64,7 @@ function toPlainText(node: ReactNode): string {
  * slug: lowercase, punctuation dropped, spaces to hyphens.
  */
 function headingId(children: ReactNode) {
-  return toPlainText(children)
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
+  return slugifyHeading(toPlainText(children))
 }
 
 const duoDemoSrc = '/demos/iphone-duo'
@@ -136,13 +136,23 @@ const markdownComponents: Components = {
   strong: ({ children }) => <strong className="font-semibold text-[var(--text-strong)]">{children}</strong>,
   em: ({ children }) => <em className="italic">{children}</em>,
   a: ({ href, children, id }) => {
-    const isExternal = /^https?:\/\//.test(href ?? '')
+    const resolved = normalizeBlogHref(href)
+    const linkClass = 'font-medium text-[var(--accent-color)] underline underline-offset-2 hover:opacity-80 [&:has(img)]:no-underline'
+
+    if (resolved.isInternal && !resolved.isHash) {
+      return (
+        <Link href={resolved.href} id={id} className={linkClass}>
+          {children}
+        </Link>
+      )
+    }
+
     return (
       <a
-        href={href}
+        href={resolved.href}
         id={id}
-        className="font-medium text-[var(--accent-color)] underline underline-offset-2 hover:opacity-80 [&:has(img)]:no-underline"
-        {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        className={linkClass}
+        {...(!resolved.isInternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         {children}
       </a>
     )
@@ -197,14 +207,6 @@ type BlogPostPageProps = {
   params: Promise<{
     slug: string
   }>
-}
-
-function getRecommendedPosts(currentSlug: string, category: string, limit = 3) {
-  const others = getBlogPosts().filter((post) => post.slug !== currentSlug)
-  const sameCategory = others.filter((post) => post.category === category)
-  const otherCategory = others.filter((post) => post.category !== category)
-
-  return [...sameCategory, ...otherCategory].slice(0, limit)
 }
 
 export function generateStaticParams() {
@@ -271,7 +273,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound()
   }
 
-  const recommendedPosts = getRecommendedPosts(post.slug, post.category)
+  const recommendedPosts = getRelatedPosts(post, getBlogPosts(), 3)
+  const tocEntries = extractTocEntries(post.content)
 
   const url = absoluteUrl(`/blog/${post.slug}`)
   const faqEntries = extractFaqEntries(post.content)
@@ -303,7 +306,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     keywords: post.keywords.join(', '),
     wordCount: countWords(post.content),
     timeRequired: readingTimeToDuration(post.readingTime),
-    author: { '@id': organizationId },
+    author: { '@id': authorId },
     publisher: { '@id': organizationId },
     isPartOf: { '@id': `${absoluteUrl('/blog')}#blog` },
     // Names the product this post is about, so every guide reinforces the same
@@ -319,6 +322,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const graph: Record<string, unknown>[] = [
     organizationSchema(),
+    authorSchema(),
     websiteSchema(),
     // The full app node travels with every post, so a crawler that fetches one
     // article in isolation still gets the product facts.
@@ -347,6 +351,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <ContentShell eyebrow={post.category} title={post.title} description={post.description}>
         <article className="mx-auto max-w-5xl  p-0  sm:p-12">
           <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-subtle)]">
+            <span>
+              By{' '}
+              <Link href="/about" className="font-medium text-[var(--text-muted)] transition hover:text-[var(--text-strong)]">
+                CrazyLazy
+              </Link>
+            </span>
+            <span aria-hidden="true">/</span>
             <time dateTime={post.date}>
               {new Intl.DateTimeFormat('en', {
                 month: 'long',
@@ -391,11 +402,28 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 alt={`${post.title} hero`}
                 width={900}
                 height={600}
-                sizes=" 100vw, 896px"
+                sizes="(max-width: 1024px) 100vw, 896px"
                 className="h-auto w-full object-cover"
                 priority
               />
             </div>
+          )}
+
+          {tocEntries.length > 0 && (
+            <nav
+              aria-label="Table of contents"
+              className="mt-8 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">In this guide</p>
+              <ol className="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
+                {tocEntries.map((entry) => (
+                  <li key={entry.id}>
+                    <a href={`#${entry.id}`} className="transition hover:text-[var(--text-strong)] hover:underline">
+                      {entry.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
           )}
 
           <div className="mt-8">
@@ -431,14 +459,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             className="mt-12 inline-flex items-center justify-center rounded-full bg-[var(--button-bg)] px-4 py-2 text-sm font-semibold text-[var(--button-text)] transition hover:opacity-90">
             Back to list
           </Link>
-          <Link href="/" className="">
-            <div className="mt-10 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">Try Steps Widget</p>
-              <p className="mt-4 leading-7 text-[var(--text-muted)]">
-                Keep your daily steps visible on iPhone, Lock Screen, Home Screen, and Apple Watch with a private Apple Health step counter widget.
-              </p>
+          <section className="mt-10 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-6 sm:p-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">Try Steps Widget</p>
+            <p className="mt-3 max-w-2xl leading-7 text-[var(--text-muted)]">
+              Keep your daily Apple Health steps visible on your Home Screen, Lock Screen, and Apple Watch — with private, on-device nudges only when your day is heading short.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <AppStoreButton />
+              <ArrowLink href="/tools/step-goal-calculator" className="font-semibold text-[var(--text-strong)] transition hover:text-[var(--accent-color)]">
+                Calculate your daily step goal
+              </ArrowLink>
             </div>
-          </Link>
+          </section>
         </article>
       </ContentShell>
     </>

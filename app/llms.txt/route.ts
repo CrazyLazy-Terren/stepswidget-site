@@ -1,4 +1,6 @@
 import { headers } from 'next/headers'
+import { BLOG_BASE_PATH } from '../(en)/article/constants'
+import { blog } from '../(en)/article/lib/blog-client'
 import { getBlogPosts } from '../(en)/blog/posts'
 import { docPath, getDocTree } from '../(en)/docs/docs'
 import { appFacts } from '../structured-data'
@@ -53,6 +55,7 @@ export async function GET() {
     `- [About](${baseUrl}/about): The design principles behind the app and the CrazyLazy portfolio it belongs to.`,
     `- [Documentation](${baseUrl}/docs): Reference documentation for every feature, surface, and setting.`,
     `- [Blog](${baseUrl}/blog): Guides on step widgets, move reminders, Apple Health, and Apple Watch step tracking.`,
+    `- [Articles](${baseUrl}${BLOG_BASE_PATH}): Walking and step-tracking articles from external contributors.`,
     `- [Search](${baseUrl}/search): Search across all guides and documentation.`,
     '',
 
@@ -75,6 +78,14 @@ export async function GET() {
 
   for (const post of getBlogPosts()) {
     lines.push(`- [${post.title}](${baseUrl}/blog/${post.slug}): ${post.description}`)
+  }
+
+  const externalArticles = await blog.getAllArticles().catch(() => [])
+  if (externalArticles.length > 0) {
+    lines.push('', '## Articles')
+    for (const article of externalArticles) {
+      lines.push(`- [${article.title}](${baseUrl}${BLOG_BASE_PATH}/${article.slug}): ${article.meta_description}`)
+    }
   }
 
   lines.push(

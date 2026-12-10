@@ -8,6 +8,8 @@ import {
   absoluteUrl,
   applicationId,
   applicationSchema,
+  authorId,
+  authorSchema,
   breadcrumbSchema,
   organizationId,
   organizationSchema,
@@ -106,14 +108,45 @@ export default function SpanishBlogPage() {
       dateModified: post.updated ?? post.date,
       articleSection: post.category,
       inLanguage: 'es-ES',
+      ...(post.image ? { image: [absoluteUrl(post.image)] } : {}),
+      author: { '@id': authorId },
     })),
+  }
+
+  const itemListSchema = {
+    '@type': 'ItemList',
+    '@id': `${blogUrl}#postlist`,
+    name: 'Guías de Steps Widget',
+    numberOfItems: blogPosts.length,
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    itemListElement: blogPosts.map((post, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: absoluteUrl(`/es/blog/${post.slug}`),
+      name: post.title,
+    })),
+  }
+
+  const collectionPageSchema = {
+    '@type': 'CollectionPage',
+    '@id': blogUrl,
+    url: blogUrl,
+    name: title,
+    description,
+    inLanguage: 'es-ES',
+    isPartOf: { '@id': `${absoluteUrl('/')}#website` },
+    breadcrumb: { '@id': `${blogUrl}#breadcrumb` },
+    mainEntity: { '@id': `${blogUrl}#postlist` },
   }
 
   const graph = [
     organizationSchema(),
+    authorSchema(),
     websiteSchema(),
     applicationSchema(),
+    collectionPageSchema,
     blogSchema,
+    itemListSchema,
     breadcrumbSchema(
       [
         { name: 'Inicio', path: '/es' },

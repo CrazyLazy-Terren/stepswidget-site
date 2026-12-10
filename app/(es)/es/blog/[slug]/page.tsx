@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { isValidElement, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight } from '@/app/arrow'
+import { AppStoreButton } from '@/app/app-store-button'
+import { ArrowLink, ArrowRight } from '@/app/arrow'
 import { notFound } from 'next/navigation'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -20,6 +21,8 @@ import {
   absoluteUrl,
   applicationId,
   applicationSchema,
+  authorId,
+  authorSchema,
   breadcrumbSchema,
   countWords,
   faqSchema,
@@ -30,6 +33,7 @@ import {
   webPageSchema,
   websiteSchema,
 } from '@/app/structured-data'
+import { extractTocEntries, getRelatedPosts, normalizeBlogHref, slugifyHeading } from '@/app/(en)/blog/blog-helpers'
 import { extractFaqEntries } from '@/app/(en)/blog/extract-faq'
 import { getEsBlogPost, getEsBlogPosts } from '@/app/(es)/es/blog/posts'
 
@@ -52,11 +56,7 @@ function toPlainText(node: ReactNode): string {
 
 /** Anchor id for a heading. */
 function headingId(children: ReactNode) {
-  return toPlainText(children)
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-')
+  return slugifyHeading(toPlainText(children))
 }
 
 const duoDemoSrc = '/demos/iphone-duo'
@@ -118,13 +118,23 @@ const markdownComponents: Components = {
   strong: ({ children }) => <strong className="font-semibold text-[var(--text-strong)]">{children}</strong>,
   em: ({ children }) => <em className="italic">{children}</em>,
   a: ({ href, children, id }) => {
-    const isExternal = /^https?:\/\//.test(href ?? '')
+    const resolved = normalizeBlogHref(href)
+    const linkClass = 'font-medium text-[var(--accent-color)] underline underline-offset-2 hover:opacity-80 [&:has(img)]:no-underline'
+
+    if (resolved.isInternal && !resolved.isHash) {
+      return (
+        <Link href={resolved.href} id={id} className={linkClass}>
+          {children}
+        </Link>
+      )
+    }
+
     return (
       <a
-        href={href}
+        href={resolved.href}
         id={id}
-        className="font-medium text-[var(--accent-color)] underline underline-offset-2 hover:opacity-80 [&:has(img)]:no-underline"
-        {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        className={linkClass}
+        {...(!resolved.isInternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         {children}
       </a>
     )
@@ -176,14 +186,6 @@ type BlogPostPageProps = {
   params: Promise<{
     slug: string
   }>
-}
-
-function getRecommendedPosts(currentSlug: string, category: string, limit = 3) {
-  const others = getEsBlogPosts().filter((post) => post.slug !== currentSlug)
-  const sameCategory = others.filter((post) => post.category === category)
-  const otherCategory = others.filter((post) => post.category !== category)
-
-  return [...sameCategory, ...otherCategory].slice(0, limit)
 }
 
 export function generateStaticParams() {
@@ -246,7 +248,8 @@ export default async function SpanishBlogPostPage({ params }: BlogPostPageProps)
     notFound()
   }
 
-  const recommendedPosts = getRecommendedPosts(post.slug, post.category)
+  const recommendedPosts = getRelatedPosts(post, getEsBlogPosts(), 3)
+  const tocEntries = extractTocEntries(post.content)
   const url = absoluteUrl(`/es/blog/${post.slug}`)
   const faqEntries = extractFaqEntries(post.content)
 
@@ -271,7 +274,7 @@ export default async function SpanishBlogPostPage({ params }: BlogPostPageProps)
     keywords: post.keywords.join(', '),
     wordCount: countWords(post.content),
     timeRequired: readingTimeToDuration(post.readingTime),
-    author: { '@id': organizationId },
+    author: { '@id': authorId },
     publisher: { '@id': organizationId },
     isPartOf: { '@id': `${absoluteUrl('/es/blog')}#blog` },
     about: { '@id': applicationId },
@@ -284,9 +287,10 @@ export default async function SpanishBlogPostPage({ params }: BlogPostPageProps)
 
   const graph: Record<string, unknown>[] = [
     organizationSchema(),
+    authorSchema(),
     websiteSchema(),
     applicationSchema(),
-    webPageSchema({ url, name: post.metaTitle, description: post.description, image: post.image }),
+    webPageSchema({ url, name: post.metaTitle, description: post.description, image: post.image, inLanguage: 'es-ES' }),
     ...(post.image ? [imageSchema(post.image, `${url}#primaryimage`, `${post.title} hero`)] : []),
     articleSchema,
     breadcrumbSchema(
@@ -309,6 +313,13 @@ export default async function SpanishBlogPostPage({ params }: BlogPostPageProps)
       <ContentShell lang="es" eyebrow={post.category} title={post.title} description={post.description}>
         <article className="mx-auto max-w-5xl p-0 sm:p-12">
           <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-subtle)]">
+            <span>
+              Por{' '}
+              <Link href="/about" className="font-medium text-[var(--text-muted)] transition hover:text-[var(--text-strong)]">
+                CrazyLazy
+              </Link>
+            </span>
+            <span aria-hidden="true">/</span>
             <time dateTime={post.date}>
               {new Intl.DateTimeFormat('es-ES', {
                 month: 'long',
@@ -342,11 +353,28 @@ export default async function SpanishBlogPostPage({ params }: BlogPostPageProps)
                 alt={`${post.title} hero`}
                 width={900}
                 height={600}
-                sizes="100vw, 896px"
+                sizes="(max-width: 1024px) 100vw, 896px"
                 className="h-auto w-full object-cover"
                 priority
               />
             </div>
+          )}
+
+          {tocEntries.length > 0 && (
+            <nav
+              aria-label="Índice"
+              className="mt-8 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">En esta guía</p>
+              <ol className="mt-3 space-y-2 text-sm text-[var(--text-muted)]">
+                {tocEntries.map((entry) => (
+                  <li key={entry.id}>
+                    <a href={`#${entry.id}`} className="transition hover:text-[var(--text-strong)] hover:underline">
+                      {entry.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
           )}
 
           <div className="mt-8">
@@ -386,14 +414,18 @@ export default async function SpanishBlogPostPage({ params }: BlogPostPageProps)
             </Link>
           </div>
 
-          <Link href="/es">
-            <div className="mt-10 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">Prueba Steps Widget</p>
-              <p className="mt-4 leading-7 text-[var(--text-muted)]">
-                Mantén tus pasos diarios a la vista en iPhone, pantalla de bloqueo, pantalla de inicio y Apple Watch con un widget privado basado en Apple Health.
-              </p>
+          <section className="mt-10 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-6 sm:p-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">Prueba Steps Widget</p>
+            <p className="mt-3 max-w-2xl leading-7 text-[var(--text-muted)]">
+              Mantén tus pasos diarios a la vista en iPhone, pantalla de bloqueo, pantalla de inicio y Apple Watch con un widget privado basado en Apple Health.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <AppStoreButton lang="es" label="Descargar Steps Widget en el App Store" />
+              <ArrowLink href="/es" className="font-semibold text-[var(--text-strong)] transition hover:text-[var(--accent-color)]">
+                Explorar Steps Widget
+              </ArrowLink>
             </div>
-          </Link>
+          </section>
         </article>
       </ContentShell>
     </>

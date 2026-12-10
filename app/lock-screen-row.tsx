@@ -11,7 +11,7 @@ import { lockScreenWidgets, type LockScreenWidget } from './lock-screen-widgets'
  * where a rectangular widget takes two. It advances on its own, and can be
  * swiped or picked from the dots.
  */
-const wallpaper = 'radial-gradient(92% 110% at 50% 95%, #4f6bd8 0%, #2b2f7a 45%, #120f2e 100%)'
+const wallpaper = 'var(--lock-screen-wallpaper)'
 
 const pages: string[][] = [
   ['chart', 'ring', 'number'],
@@ -24,7 +24,7 @@ const INTERVAL_MS = 3500
 
 const byId = new Map<string, LockScreenWidget>(lockScreenWidgets.map((widget) => [widget.id, widget]))
 
-export function LockScreenRow() {
+export function LockScreenRow({ className = '' }: { className?: string }) {
   const rowRef = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -71,23 +71,23 @@ export function LockScreenRow() {
 
   return (
     <div
-      className="w-full overflow-hidden rounded-[2.5rem] px-[6%] py-10 text-white select-none"
+      className={`flex w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl sm:py-10 py-6 text-[var(--lock-screen-fg)] select-none ${className}`.trim()}
       style={{ background: wallpaper }}
       onPointerEnter={(event) => event.pointerType !== 'touch' && setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onTouchStart={() => setPaused(true)}>
       <div aria-hidden="true" className="text-center">
-        <p className="text-sm font-semibold opacity-80 sm:text-base">Tuesday, June 9</p>
-        <p className="mt-0.5 text-7xl leading-none font-semibold tracking-tight sm:text-8xl">9:41</p>
+        <p className="mt-0.5 text-sm font-semibold opacity-80 sm:text-base">Tuesday, June 9</p>
+        <p className=" text-7xl leading-none font-semibold tracking-tight sm:text-8xl">9:41</p>
       </div>
 
       <ul
         ref={rowRef}
-        className="mx-auto mt-6 flex max-w-sm snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="mt-8 flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label="Lock Screen widgets">
         {pages.map((ids, page) => (
-          <li key={page} className="w-full shrink-0 snap-center" aria-hidden={page !== active}>
-            <ul className="grid grid-cols-4 items-center gap-[7%]">
+          <li key={page} className="w-full shrink-0 snap-center sm:px-12 px-8" aria-hidden={page !== active}>
+            <ul className="grid grid-cols-4 items-center gap-6">
               {ids.map((id) => {
                 const widget = byId.get(id)
                 if (!widget) {
@@ -100,8 +100,8 @@ export function LockScreenRow() {
                       alt={widget.alt}
                       width={widget.width}
                       height={widget.height}
-                      sizes={widget.family === 'rectangular' ? '180px' : '90px'}
-                      className="h-auto w-full"
+                      sizes={widget.family === 'rectangular' ? '240px' : '120px'}
+                      className="lock-screen-widget h-auto w-full"
                       draggable={false}
                     />
                   </li>
@@ -112,7 +112,7 @@ export function LockScreenRow() {
         ))}
       </ul>
 
-      <div className="mt-6 flex justify-center gap-2">
+      <div className="mt-8 flex justify-center gap-2">
         {pages.map((_, page) => (
           <button
             key={page}
@@ -120,7 +120,7 @@ export function LockScreenRow() {
             aria-label={`Show widget set ${page + 1}`}
             aria-current={page === active}
             onClick={() => goTo(page)}
-            className={`h-1.5 rounded-full bg-white transition-all ${page === active ? 'w-5 opacity-90' : 'w-1.5 opacity-40 hover:opacity-70'}`}
+            className={`h-1.5 rounded-full bg-[var(--lock-screen-fg)] transition-all ${page === active ? 'w-5 opacity-90' : 'w-1.5 opacity-35 hover:opacity-65'}`}
           />
         ))}
       </div>

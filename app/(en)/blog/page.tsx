@@ -9,11 +9,14 @@ import {
   absoluteUrl,
   applicationId,
   applicationSchema,
+  authorId,
+  authorSchema,
   breadcrumbSchema,
   organizationId,
   organizationSchema,
   websiteSchema,
 } from '../../structured-data'
+import { slugifyHeading } from './blog-helpers'
 import { type BlogPost, getBlogPosts } from './posts'
 
 /** `2026-09-08` -> `September 8, 2026`. */
@@ -64,6 +67,9 @@ export const metadata: Metadata = {
       es: '/es/blog',
       'x-default': '/blog',
     },
+    types: {
+      'application/rss+xml': [{ url: '/blog/feed.xml', title: 'Steps Widget Blog RSS Feed' }],
+    },
   },
   openGraph: {
     title,
@@ -104,7 +110,7 @@ export default function BlogPage() {
       dateModified: post.updated ?? post.date,
       articleSection: post.category,
       ...(post.image ? { image: [absoluteUrl(post.image)] } : {}),
-      author: { '@id': organizationId },
+      author: { '@id': authorId },
     })),
   }
 
@@ -160,6 +166,7 @@ export default function BlogPage() {
         id="schema-blog"
         data={[
           organizationSchema(),
+          authorSchema(),
           websiteSchema(),
           applicationSchema(),
           collectionPageSchema,
@@ -204,9 +211,27 @@ export default function BlogPage() {
         </Link>
       )}
 
-      <div className="mt-16 flex flex-col gap-16">
+      {categorySections.length > 1 && (
+        <nav aria-label="Blog categories" className="mt-10 flex flex-wrap items-center gap-2">
+          {categorySections.map((section) => (
+            <a
+              key={section.name}
+              href={`#${slugifyHeading(section.name)}`}
+              className="rounded-full border border-[color:var(--border)] bg-[var(--surface-1)] px-4 py-2 text-sm text-[var(--text-muted)] transition hover:border-[color:var(--border-strong)] hover:text-[var(--text-strong)]">
+              {section.name} <span className="text-[var(--text-subtle)]">{section.posts.length}</span>
+            </a>
+          ))}
+          <a
+            href="/blog/feed.xml"
+            className="ml-auto rounded-full border border-[color:var(--border)] px-4 py-2 text-sm text-[var(--text-subtle)] transition hover:border-[color:var(--border-strong)] hover:text-[var(--text-strong)]">
+            RSS
+          </a>
+        </nav>
+      )}
+
+      <div className="mt-12 flex flex-col gap-16">
         {categorySections.map((section) => (
-          <section key={section.name}>
+          <section key={section.name} id={slugifyHeading(section.name)} className="scroll-mt-24">
             <div className="flex items-center gap-4">
               <h2 className="shrink-0 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">{section.name}</h2>
               <hr className="flex-1 border-0 border-t border-[color:var(--border)]" />

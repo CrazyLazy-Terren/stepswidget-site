@@ -1,8 +1,10 @@
+import { BLOG_BASE_PATH } from './(en)/article/constants'
+import { blog } from './(en)/article/lib/blog-client'
 import { getBlogPosts } from './(en)/blog/posts'
 import { docPath, getDocs } from './(en)/docs/docs'
 import type { SearchIndexItem } from './search-index'
 
-export function getSearchIndex(): SearchIndexItem[] {
+export async function getSearchIndex(): Promise<SearchIndexItem[]> {
   const docs: SearchIndexItem[] = getDocs().map((doc) => ({
     id: `doc-${doc.section.slug}-${doc.slug}`,
     type: 'doc',
@@ -25,5 +27,21 @@ export function getSearchIndex(): SearchIndexItem[] {
     updated: post.updated ?? post.date,
   }))
 
-  return [...docs, ...blogPosts]
+  const externalArticles: SearchIndexItem[] = (
+    await blog.getAllArticles().catch((error) => {
+      console.error('[search] BabyLoveGrowth articles unavailable', error)
+      return []
+    })
+  ).map((article) => ({
+    id: `article-${article.slug}`,
+    type: 'blog',
+    title: article.title,
+    url: `${BLOG_BASE_PATH}/${article.slug}`,
+    category: 'Articles',
+    description: article.meta_description || article.excerpt || '',
+    keywords: [article.seedKeyword, ...article.keywords].filter((k): k is string => Boolean(k)),
+    updated: article.updated_at || article.published_at,
+  }))
+
+  return [...docs, ...blogPosts, ...externalArticles]
 }

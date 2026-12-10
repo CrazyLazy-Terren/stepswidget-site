@@ -38,6 +38,11 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: defaultOgImages,
   },
+  alternates: {
+    types: {
+      'application/rss+xml': [{ url: '/blog/feed.xml', title: 'Steps Widget Blog RSS Feed' }],
+    },
+  },
   twitter: {
     card: 'summary_large_image',
     title,

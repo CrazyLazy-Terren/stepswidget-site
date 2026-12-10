@@ -1,6 +1,6 @@
 ---
 title: 'Does Steps Widget Work With Fitbit, Garmin, and Other Fitness Trackers?'
-metaTitle: 'Does Steps Widget Work With Fitbit and Garmin? | Steps Widget'
+metaTitle: 'Use Steps Widget With Fitbit & Garmin | Steps Widget'
 description: Steps Widget reads steps from Apple Health, not a device. If your band or its app writes steps to Health, the widget shows them. See which do and how to set up.
 date: '2026-11-13'
 updated: '2026-11-13'

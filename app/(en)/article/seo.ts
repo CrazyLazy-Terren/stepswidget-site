@@ -1,4 +1,5 @@
-import { siteName, siteUrl } from '../../shared-metadata';
+import { siteUrl } from '../../shared-metadata';
+import { applicationId, organizationId, websiteId } from '../../structured-data';
 
 /** Longest meta description search engines show before truncating it. */
 const MAX_DESCRIPTION = 160;
@@ -52,18 +53,21 @@ export function articleSchema({
   author?: string;
 }): Record<string, unknown> {
   const url = `${siteUrl}${path}`;
-  const publisher = { '@type': 'Organization', name: siteName, url: siteUrl };
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${url}#article`,
     headline: title,
     description,
     url,
-    mainEntityOfPage: url,
+    mainEntityOfPage: { '@id': url },
     image: image ? [image] : undefined,
     datePublished: publishedAt,
     dateModified: updatedAt ?? publishedAt,
-    author: author ? { '@type': 'Person', name: author } : publisher,
-    publisher,
+    inLanguage: 'en-US',
+    author: author ? { '@type': 'Person', name: author } : { '@id': organizationId },
+    publisher: { '@id': organizationId },
+    isPartOf: { '@id': websiteId },
+    about: { '@id': applicationId },
   };
 }

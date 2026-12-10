@@ -48,6 +48,11 @@ export function ContentShell({ eyebrow, title, description, hero, children, lang
               Blog
             </Link>
             {!isEs && (
+              <Link href="/article" className="py-2 transition hover:text-[var(--text-strong)]">
+                Articles
+              </Link>
+            )}
+            {!isEs && (
               <Link href="/tools/step-goal-calculator" className="py-2 transition hover:text-[var(--text-strong)]">
                 Step goal calculator
               </Link>

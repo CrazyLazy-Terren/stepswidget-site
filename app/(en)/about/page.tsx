@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ArrowLink } from '../../arrow'
 import { ContentShell } from '../../content-shell'
 import { defaultOgImages, siteName } from '../../shared-metadata'
-import { JsonLd, absoluteUrl, applicationSchema, breadcrumbSchema, organizationId, organizationSchema } from '../../structured-data'
+import { JsonLd, absoluteUrl, applicationSchema, authorSchema, breadcrumbSchema, organizationId, organizationSchema } from '../../structured-data'
 
 const title = 'About Steps Widget: Making Apple Health Steps Useful'
 const description =
@@ -83,6 +83,7 @@ export default function AboutPage() {
         id="schema-about"
         data={[
           organizationSchema(),
+          authorSchema(),
           applicationSchema(),
           {
             '@type': 'AboutPage',

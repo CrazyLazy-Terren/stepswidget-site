@@ -15,6 +15,7 @@ import { IPhoneMockup } from '../iphone-mockup'
 import { PageSection, pageGutter } from '../page-shell'
 import { SectionHeading } from '../section-heading'
 import { SiteLogo, SiteNav } from '../site-nav'
+import { StyleScreens } from '../style-screens'
 import { siteUrl } from '../shared-metadata'
 import { JsonLd, applicationSchema, faqSchema, organizationSchema, websiteSchema } from '../structured-data'
 
@@ -24,27 +25,6 @@ export const metadata: Metadata = {
     languages: { en: '/', es: '/es', 'x-default': '/' },
   },
 }
-
-// The two screens of the Custom Styles section: choosing a style, then making one from a photo.
-const styleScreens = [
-  {
-    src: '/assets/style-picker.webp',
-    alt: 'Style picker: a live 8,072-step widget preview above rows of solid, two-tone, ring and striped colour styles',
-    title: 'Pick a style',
-    description: 'Swipe through the widget layouts and tap a colour. The preview updates live, so you see the widget before it lands on your Home Screen.',
-    href: '/docs/widgets/widget-gallery',
-    linkLabel: 'Every widget style',
-  },
-  {
-    src: '/assets/style-editor-dark.webp',
-    alt: 'Photo style editor: a mountain photo behind an 8,072-step widget, with Tone, Blur and Foreground controls',
-    title: 'Make one from a photo',
-    description:
-      'Put the picture itself behind your step count, or lift its colours onto the widget. Then set tone, blur and foreground until the numbers read clearly.',
-    href: '/docs/widgets/photo-styles',
-    linkLabel: 'Styles from a photo',
-  },
-]
 
 const shareCards = [
   {
@@ -530,31 +510,18 @@ export default function Home() {
             Pick a look for your Home Screen widget, or turn any photo into one.
           </SectionHeading>
 
-          <div className="mt-12 grid gap-12 sm:grid-cols-2">
-            {styleScreens.map((screen) => (
-              <figure key={screen.src} className="flex flex-col items-center">
-                <IPhoneMockup src={screen.src} alt={screen.alt} className="w-full max-w-80" sizes="(max-width: 640px) 80vw, 320px" />
-                <figcaption className="mt-8 max-w-80">
-                  <p className="font-semibold text-[var(--text-strong)]">{screen.title}</p>
-                  <p className="mt-2 leading-7 text-[var(--text-muted)]">{screen.description}</p>
-                  <ArrowLink href={screen.href} className="mt-4 text-sm font-medium text-[var(--accent-color)] transition hover:opacity-80">
-                    {screen.linkLabel}
-                  </ArrowLink>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <StyleScreens className="mt-12 grid gap-12 sm:grid-cols-2" />
         </details>
       </PageSection>
       <PageSection paddingY="section">
-        <div className="flex flex-col gap-12 md:flex-row md:items-center lg:gap-16">
-          <div className="w-full md:max-w-md md:flex-1 lg:max-w-lg">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="min-w-0 lg:col-span-5">
             <LockScreenRow />
           </div>
-          <dl className="grid flex-1 grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+          <dl className="grid min-w-0 grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7 lg:gap-y-10">
             {trustFacts.map((fact) => (
-              <div key={fact.label} className="flex flex-col gap-4">
-                <span className="flex size-10 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--accent-color)_14%,transparent)] text-[var(--accent-color)]">
+              <div key={fact.label} className="flex items-start gap-4 sm:flex-col sm:gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--accent-color)_14%,transparent)] text-[var(--accent-color)]">
                   <svg
                     className="size-5"
                     viewBox="0 0 24 24"
@@ -567,7 +534,7 @@ export default function Home() {
                     <path d={fact.icon} />
                   </svg>
                 </span>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-subtle)]">{fact.label}</dt>
                   <dd className="mt-1.5 text-lg leading-snug font-semibold text-balance text-[var(--text-strong)]">{fact.value}</dd>
                 </div>
@@ -959,6 +926,9 @@ export default function Home() {
             </Link>
             <Link href="/blog" className="py-2 transition hover:text-[var(--text-strong)]">
               Blog
+            </Link>
+            <Link href="/article" className="py-2 transition hover:text-[var(--text-strong)]">
+              Articles
             </Link>
             <Link href="/tools/step-goal-calculator" className="py-2 transition hover:text-[var(--text-strong)]">
               Step goal calculator

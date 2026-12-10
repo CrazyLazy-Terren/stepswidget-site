@@ -8,6 +8,7 @@ import { siteName, siteUrl } from './shared-metadata'
  */
 
 export const organizationId = `${siteUrl}/#organization`
+export const authorId = `${siteUrl}/#founder`
 export const websiteId = `${siteUrl}/#website`
 export const applicationId = `${siteUrl}/#app`
 
@@ -105,6 +106,18 @@ export function organizationSchema() {
   }
 }
 
+export function authorSchema() {
+  return {
+    '@type': 'Person',
+    '@id': authorId,
+    name: 'CrazyLazy',
+    jobTitle: 'Indie iOS Developer',
+    url: `${siteUrl}/about`,
+    worksFor: { '@id': organizationId },
+    sameAs: ['https://www.crazylazy.xyz'],
+  }
+}
+
 export function websiteSchema() {
   return {
     '@type': 'WebSite',
@@ -175,14 +188,26 @@ export function applicationSchema() {
  * The WebPage node the article lives on. Ties the breadcrumb trail and the
  * hero image into the graph so crawlers do not have to infer the relationship.
  */
-export function webPageSchema({ url, name, description, image }: { url: string; name: string; description: string; image?: string }) {
+export function webPageSchema({
+  url,
+  name,
+  description,
+  image,
+  inLanguage = 'en-US',
+}: {
+  url: string
+  name: string
+  description: string
+  image?: string
+  inLanguage?: string
+}) {
   return {
     '@type': 'WebPage',
     '@id': url,
     url,
     name,
     description,
-    inLanguage: 'en-US',
+    inLanguage,
     isPartOf: { '@id': websiteId },
     breadcrumb: { '@id': `${url}#breadcrumb` },
     ...(image ? { primaryImageOfPage: { '@id': `${url}#primaryimage` } } : {}),

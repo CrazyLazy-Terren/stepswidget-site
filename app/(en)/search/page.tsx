@@ -25,6 +25,10 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
     canonical: '/search',
   },
@@ -46,7 +50,7 @@ export const metadata: Metadata = {
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {
   const { q } = await searchParams
-  const items = getSearchIndex()
+  const items = await getSearchIndex()
   const searchUrl = absoluteUrl('/search')
 
   return (

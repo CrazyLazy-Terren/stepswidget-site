@@ -52,6 +52,13 @@
   --accent-glow: color-mix(in oklch, var(--accent-color) 68%, transparent);
   --accent-soft-glow: color-mix(in oklch, var(--accent-color) 24%, transparent);
   --accent-selection: color-mix(in oklch, var(--accent-color) 32%, transparent);
+  --lock-screen-wallpaper: radial-gradient(
+    92% 110% at 50% 95%,
+    color-mix(in oklch, var(--accent-color) 28%, rgb(34, 33, 40)) 0%,
+    color-mix(in oklch, var(--accent-color) 11%, rgb(31, 31, 38)) 52%,
+    rgb(28, 28, 34) 100%
+  );
+  --lock-screen-fg: rgba(242, 241, 236, 0.92);
 }
 
 html[data-theme='light'] {
@@ -105,6 +112,13 @@ html[data-theme='light'] {
   --accent-glow: color-mix(in oklch, var(--accent-color) 68%, transparent);
   --accent-soft-glow: color-mix(in oklch, var(--accent-color) 22%, transparent);
   --accent-selection: color-mix(in oklch, var(--accent-color) 32%, transparent);
+  --lock-screen-wallpaper: radial-gradient(
+    92% 110% at 50% 95%,
+    color-mix(in oklch, var(--accent-color) 18%, #eceae1) 0%,
+    color-mix(in oklch, var(--accent-color) 7%, #e4e2d8) 52%,
+    #dad8ce 100%
+  );
+  --lock-screen-fg: rgba(42, 40, 35, 0.78);
 }
 
 /*
@@ -317,6 +331,21 @@ html[data-theme='light'] .widget-tile-light {
 
 html[data-theme='light'] .widget-tile-dark {
   display: none;
+}
+
+/*
+ * Lock Screen accessory PNGs are pure white + alpha, so in light mode
+ * `brightness(0)` flips them cleanly to warm dark charcoal over the light
+ * stone wallpaper (matching iOS light Lock Screen tinting) while preserving
+ * every semi-transparent track and chart bar.
+ */
+.lock-screen-widget {
+  opacity: 0.92;
+}
+
+html[data-theme='light'] .lock-screen-widget {
+  filter: brightness(0);
+  opacity: 0.72;
 }
 
 /*
