@@ -1,44 +1,32 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { ContentShell } from '../../../content-shell';
-import { defaultOgImages, siteName } from '../../../shared-metadata';
-import {
-  JsonLd,
-  absoluteUrl,
-  applicationSchema,
-  breadcrumbSchema,
-  organizationSchema,
-  webPageSchema,
-  websiteSchema,
-} from '../../../structured-data';
-import { ArticleCard } from '../components/ArticleCard';
-import { ArticleJsonLd } from '../components/ArticleJsonLd';
-import { TagList } from '../components/TagList';
-import { BLOG_BASE_PATH } from '../constants';
-import { formatDate } from '../format';
-import { blog } from '../lib/blog-client';
-import { articleSchema, clampDescription, normalizeArticleHtml } from '../seo';
-import '../blog-content.css';
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ContentShell } from '../../../content-shell'
+import { defaultOgImages, siteName } from '../../../shared-metadata'
+import { JsonLd, absoluteUrl, applicationSchema, breadcrumbSchema, organizationSchema, webPageSchema, websiteSchema } from '../../../structured-data'
+import { ArticleCard } from '../components/ArticleCard'
+import { ArticleJsonLd } from '../components/ArticleJsonLd'
+import { TagList } from '../components/TagList'
+import { BLOG_BASE_PATH } from '../constants'
+import { formatDate } from '../format'
+import { blog } from '../lib/blog-client'
+import { articleSchema, clampDescription, normalizeArticleHtml } from '../seo'
+import '../blog-content.css'
 
 // Rendered per request: articles change in BabyLoveGrowth, not at build time.
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic'
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const article = await blog.getArticleBySlug(slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const article = await blog.getArticleBySlug(slug)
   if (!article) {
-    return {};
+    return {}
   }
   // Relative, so it resolves against metadataBase even when NEXT_PUBLIC_SITE_URL is unset.
-  const canonical = `${BLOG_BASE_PATH}/${article.slug}`;
-  const description = clampDescription(article.meta_description);
-  const images = article.hero_image_url ? [{ url: article.hero_image_url, alt: article.title }] : defaultOgImages;
-  const keywords = [article.seedKeyword, ...article.keywords].filter((k): k is string => Boolean(k));
+  const canonical = `${BLOG_BASE_PATH}/${article.slug}`
+  const description = clampDescription(article.meta_description)
+  const images = article.hero_image_url ? [{ url: article.hero_image_url, alt: article.title }] : defaultOgImages
+  const keywords = [article.seedKeyword, ...article.keywords].filter((k): k is string => Boolean(k))
 
   return {
     title: article.title,
@@ -63,26 +51,19 @@ export async function generateMetadata({
       description,
       images,
     },
-  };
+  }
 }
 
-export default async function ArticlePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const [article, allArticles] = await Promise.all([
-    blog.getArticleBySlug(slug),
-    blog.getAllArticles().catch(() => []),
-  ]);
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const [article, allArticles] = await Promise.all([blog.getArticleBySlug(slug), blog.getAllArticles().catch(() => [])])
   if (!article || !article.published) {
-    notFound();
+    notFound()
   }
 
-  const path = `${BLOG_BASE_PATH}/${article.slug}`;
-  const url = absoluteUrl(path);
-  const relatedArticles = allArticles.filter((candidate) => candidate.slug !== article.slug).slice(0, 3);
+  const path = `${BLOG_BASE_PATH}/${article.slug}`
+  const url = absoluteUrl(path)
+  const relatedArticles = allArticles.filter((candidate) => candidate.slug !== article.slug).slice(0, 3)
 
   return (
     <ContentShell eyebrow="Article" title={article.title} description={article.meta_description}>
@@ -145,5 +126,5 @@ export default async function ArticlePage({
         )}
       </article>
     </ContentShell>
-  );
+  )
 }

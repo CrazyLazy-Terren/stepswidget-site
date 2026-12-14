@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Markdown Sources - Steps Widget Blog',
   description: 'Browse the Markdown source files used to publish Steps Widget blog posts.',
   robots: {
-    index: false,
+    index: true,
     follow: false,
   },
 }

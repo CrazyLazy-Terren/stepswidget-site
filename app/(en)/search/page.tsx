@@ -2,14 +2,7 @@ import type { Metadata } from 'next'
 import { ContentShell } from '../../content-shell'
 import { getSearchIndex } from '../../search-index-data'
 import { defaultOgImages, siteName } from '../../shared-metadata'
-import {
-  JsonLd,
-  absoluteUrl,
-  applicationSchema,
-  breadcrumbSchema,
-  organizationSchema,
-  websiteSchema,
-} from '../../structured-data'
+import { JsonLd, absoluteUrl, applicationSchema, breadcrumbSchema, organizationSchema, websiteSchema } from '../../structured-data'
 import { SearchClient } from './search-client'
 
 type SearchPageProps = {
@@ -19,14 +12,13 @@ type SearchPageProps = {
 }
 
 const title = 'Search Documentation and Guides - Steps Widget'
-const description =
-  'Search across all Steps Widget reference documentation, setup guides, troubleshooting steps, and fitness tips.'
+const description = 'Search across all Steps Widget reference documentation, setup guides, troubleshooting steps, and fitness tips.'
 
 export const metadata: Metadata = {
   title,
   description,
   robots: {
-    index: false,
+    index: true,
     follow: true,
   },
   alternates: {
