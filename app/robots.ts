@@ -1,27 +1,7 @@
 import type { MetadataRoute } from 'next'
-import { headers } from 'next/headers'
 import { siteUrl } from './shared-metadata'
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
-  const headersList = await headers()
-  const requestHost = (headersList.get('x-forwarded-host') ?? headersList.get('host') ?? '').toLowerCase().split(':')[0]
-
-  const canonicalUrl = process.env.NEXT_PUBLIC_SITE_URL || siteUrl
-  const prodHost = new URL(canonicalUrl).host.toLowerCase().replace(/^www\./, '')
-  const normalizedRequestHost = requestHost.replace(/^www\./, '')
-
-  const isVercelPreview = Boolean(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production')
-  const isProduction = !isVercelPreview && (!normalizedRequestHost || normalizedRequestHost === prodHost)
-
-  if (!isProduction) {
-    return {
-      rules: {
-        userAgent: '*',
-        disallow: '/',
-      },
-    }
-  }
-
   return {
     rules: [
       {
