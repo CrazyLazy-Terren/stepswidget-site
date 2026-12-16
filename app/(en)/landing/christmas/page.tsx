@@ -172,16 +172,15 @@ async function FramedPage() {
     <main className={`${styles.stage} ${styles.desk}`}>
       <aside className={styles.aside}>
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--x-gold)]">Christmas 2026</p>
-        <p className="text-[28px] font-semibold leading-tight tracking-tight xl:text-3xl">Made for the phone in your pocket.</p>
-        <div className="flex items-center gap-4">
-          <div
-            className="size-[132px] shrink-0 rounded-md bg-[var(--x-text)] p-3 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] [&>svg]:size-full"
-            role="img"
-            aria-label="QR code to download Steps Widget on the App Store"
-            dangerouslySetInnerHTML={{ __html: qrSvg }}
-          />
-          <p className="text-[15px] leading-6 text-[var(--x-muted)]">Point your iPhone camera here to get Steps Widget.</p>
-        </div>
+        <p className="text-[28px] font-semibold leading-tight tracking-tight xl:text-3xl">Fits right into your screens.</p>
+
+        <div
+          className="size-[132px] shrink-0 rounded-md bg-[var(--x-text)] p-3 shadow-[0_18px_40px_-16px_rgb(0_0_0/0.7)] [&>svg]:size-full"
+          role="img"
+          aria-label="QR code to download Steps Widget on the App Store"
+          dangerouslySetInnerHTML={{ __html: qrSvg }}
+        />
+        <p className="text-[15px] leading-6 text-[var(--x-muted)]">Scan to get Steps Widget.</p>
       </aside>
 
       <div className={styles.device}>
@@ -217,7 +216,7 @@ function PageContent({ framed }: { framed: boolean }) {
         }
         title={
           <>
-            Walk off <span className="text-[var(--x-red)]">the feast.</span>
+            Steps Widget for <span className="text-[var(--x-green)]">Christmas.</span> Walk off <span className="text-[var(--x-red)]">the feast.</span>
           </>
         }
         intro="The holidays scramble every routine. Steps Widget keeps today’s steps, straight from Apple Health, on your Home Screen, and nudges you only when your goal is about to slip.">

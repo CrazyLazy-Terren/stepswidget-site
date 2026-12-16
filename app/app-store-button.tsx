@@ -3,6 +3,7 @@ import { sendGTMEvent } from '@next/third-parties/google'
 
 import Image from 'next/image'
 import { appStoreUrl } from './app-store'
+import posthog from 'posthog-js'
 
 /** Apple's official badge artwork per language, in black (light theme) and white (dark theme). */
 const badges = {
@@ -30,7 +31,13 @@ type AppStoreButtonProps = {
   alt?: string
 }
 
-export function AppStoreButton({ className = '', label = 'Download Steps Widget on the App Store', lang = 'en', href = appStoreUrl, alt }: AppStoreButtonProps) {
+export function AppStoreButton({
+  className = '',
+  label = 'Download Steps Widget on the App Store',
+  lang = 'en',
+  href = appStoreUrl,
+  alt,
+}: AppStoreButtonProps) {
   const badge = badges[lang]
   const badgeAlt = alt ?? badge.alt
 
@@ -41,23 +48,12 @@ export function AppStoreButton({ className = '', label = 'Download Steps Widget 
       rel="noreferrer"
       className={`group inline-flex items-center justify-center rounded-[14px] transition ${className}`}
       aria-label={label}
-      onClick={() => sendGTMEvent({ event: 'app_store_download' })}>
-      <Image
-        src={badge.black}
-        alt={badgeAlt}
-        width={120}
-        height={40}
-        className="app-store-badge-black h-14 w-auto"
-        priority
-      />
-      <Image
-        src={badge.white}
-        alt={badgeAlt}
-        width={120}
-        height={40}
-        className="app-store-badge-white h-14 w-auto"
-        priority
-      />
+      onClick={() => {
+        sendGTMEvent({ event: 'app_store_download' })
+        posthog.capture('app_store_download', { lang, href })
+      }}>
+      <Image src={badge.black} alt={badgeAlt} width={120} height={40} className="app-store-badge-black h-14 w-auto" priority />
+      <Image src={badge.white} alt={badgeAlt} width={120} height={40} className="app-store-badge-white h-14 w-auto" priority />
     </a>
   )
 }
