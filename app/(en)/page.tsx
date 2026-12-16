@@ -587,10 +587,10 @@ export default function Home() {
         <div className="lg:col-span-6 ">
           <SectionHeading eyebrow="Walking plan" title="Protecting Your Progress.">
             <Image
-              src="/assets/protecting-progress-mirror.webp"
+              src="/assets/protecting-progress.webp"
               alt=""
-              width={960}
-              height={644}
+              width={1920}
+              height={2880}
               sizes="(max-width: 1024px) 100vw, 448px"
               className="fade-edges-uneven pointer-events-none h-auto w-full mb-4"
             />
