@@ -40,15 +40,14 @@ export default async function InvitePage() {
   const lang = chromeLang(locale)
 
   const actions = [
-    <AppStoreButton
-      key="app-store"
-      href={cardShareAppStoreUrl}
-      className="mr-auto"
-      label={t.appStoreLabel}
-      lang={lang}
-      alt={appStoreBadgeAlt[locale]}
+    <AppStoreButton key="app-store" href={cardShareAppStoreUrl} className="mr-auto" label={t.appStoreLabel} lang={lang} alt={appStoreBadgeAlt[locale]} />,
+    <OpenInStepsButton
+      key="open"
+      label={fill(t.openInApp, { app })}
+      fallbackHint={fill(t.openFailedHint, { app })}
+      copyLabel={t.copyLink}
+      copiedLabel={t.linkCopied}
     />,
-    <OpenInStepsButton key="open" label={fill(t.openInApp, { app })} />,
   ]
 
   return (
@@ -62,7 +61,7 @@ export default async function InvitePage() {
         {t.steps.map((step, index) => (
           <li
             key={index}
-            className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-4 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] px-6 pt-6 pb-8 lg:grid-cols-1">
+            className="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-4 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-8 lg:grid-cols-1">
             <div className="flex flex-col gap-4">
               <h3 className="flex items-center gap-3 text-xl font-semibold text-[var(--text-strong)]">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--text-strong)] text-md font-semibold text-background">
@@ -70,7 +69,7 @@ export default async function InvitePage() {
                 </span>
                 {step.heading}
               </h3>
-              <p className="leading-7 text-[var(--text-muted)]">{fill(step.body, { app })}</p>
+              <p className="leading-7 pb-4 text-[var(--text-muted)]">{fill(step.body, { app })}</p>
               {actions[index]}
             </div>
           </li>
