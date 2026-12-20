@@ -1,16 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { AppStoreButton } from '../../../app-store-button'
+import { ArrowLink, ArrowRight } from '../../../arrow'
 import { ContentShell } from '../../../content-shell'
 import { defaultOgImages, siteName } from '../../../shared-metadata'
 import { JsonLd, absoluteUrl, applicationSchema, breadcrumbSchema, organizationSchema, webPageSchema, websiteSchema } from '../../../structured-data'
+import { getBlogPosts } from '../../blog/posts'
 import { ArticleCard } from '../components/ArticleCard'
 import { ArticleJsonLd } from '../components/ArticleJsonLd'
 import { TagList } from '../components/TagList'
 import { BLOG_BASE_PATH } from '../constants'
 import { formatDate } from '../format'
 import { blog } from '../lib/blog-client'
-import { articleSchema, clampDescription, normalizeArticleHtml } from '../seo'
+import { articleSchema, clampDescription, getRelatedArticles, getRelatedBlogGuides, normalizeArticleHtml, normalizeArticleJsonLd } from '../seo'
 import '../blog-content.css'
 
 // Rendered per request: articles change in BabyLoveGrowth, not at build time.
@@ -63,7 +66,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const path = `${BLOG_BASE_PATH}/${article.slug}`
   const url = absoluteUrl(path)
-  const relatedArticles = allArticles.filter((candidate) => candidate.slug !== article.slug).slice(0, 3)
+  const relatedArticles = getRelatedArticles(article, allArticles, 3)
+  const relatedGuides = getRelatedBlogGuides(article, getBlogPosts(), 3)
 
   return (
     <ContentShell eyebrow="Article" title={article.title} description={article.meta_description}>
@@ -86,15 +90,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       />
       <ArticleJsonLd
         data={
-          article.jsonLd ??
-          articleSchema({
-            path,
-            title: article.title,
-            description: article.meta_description,
-            image: article.hero_image_url || undefined,
-            publishedAt: article.published_at,
-            updatedAt: article.updated_at,
-          })
+          article.jsonLd
+            ? normalizeArticleJsonLd(article.jsonLd, { path })
+            : articleSchema({
+                path,
+                title: article.title,
+                description: article.meta_description,
+                image: article.hero_image_url || undefined,
+                publishedAt: article.published_at,
+                updatedAt: article.updated_at,
+              })
         }
       />
       <ArticleJsonLd data={article.faqJsonLd} />
@@ -114,6 +119,34 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <TagList keywords={[article.seedKeyword ?? '', ...article.keywords]} />
         </footer>
 
+        {relatedGuides.length > 0 && (
+          <section className="mt-12 border-t border-[color:var(--border)] pt-8">
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">Related guides</h2>
+              <Link href="/blog" className="text-sm font-medium text-[var(--text-muted)] transition hover:text-[var(--text-strong)]">
+                All guides →
+              </Link>
+            </div>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/blog/${guide.slug}`}
+                  className="group grid h-full grid-rows-[auto_minmax(0,1fr)_auto] rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-6 transition hover:border-[color:var(--border-strong)]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">{guide.category}</p>
+                  <h3 className="mt-4 text-lg font-semibold leading-6 tracking-[-0.01em] text-[var(--text-strong)]">{guide.title}</h3>
+                  <div className="flex items-center justify-between gap-3 pt-6 text-sm text-[var(--text-subtle)]">
+                    <span>{guide.readingTime}</span>
+                    <span className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-color)] transition group-hover:translate-x-1">
+                      Read <ArrowRight className="opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {relatedArticles.length > 0 && (
           <section className="mt-12 border-t border-[color:var(--border)] pt-8">
             <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">More articles</h2>
@@ -124,6 +157,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
           </section>
         )}
+
+        <section className="mt-10 rounded-lg border border-[color:var(--border)] bg-[var(--surface-1)] p-6 sm:p-8">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-color)]">Try Steps Widget</p>
+          <p className="mt-3 max-w-2xl leading-7 text-[var(--text-muted)]">
+            Keep your daily Apple Health steps visible on your Home Screen, Lock Screen, and Apple Watch — with private, on-device nudges only when your day is heading short.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-6">
+            <AppStoreButton />
+            <ArrowLink href="/tools/step-goal-calculator" className="font-semibold text-[var(--text-strong)] transition hover:text-[var(--accent-color)]">
+              Calculate your daily step goal
+            </ArrowLink>
+          </div>
+        </section>
       </article>
     </ContentShell>
   )

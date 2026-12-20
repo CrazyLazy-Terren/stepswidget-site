@@ -33,6 +33,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         allow: '/',
       },
     ],
-    sitemap: [`${siteUrl}/sitemap.xml`, `${siteUrl}/article/sitemap.xml`],
+    // /sitemap.xml already includes all /article URLs; keep a single canonical sitemap declaration.
+    sitemap: `${siteUrl}/sitemap.xml`,
   }
 }

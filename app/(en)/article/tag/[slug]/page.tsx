@@ -19,8 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: `Steps Widget articles tagged “${slug}”.`,
     alternates: { canonical },
     openGraph: { url: canonical, type: 'website' },
-    // Tags mostly hold one or two articles, so each tag page is a near copy of
-    // the articles it lists. Keep them out of the index; links still count.
+    // Kept indexed intentionally; canonical points to this tag URL.
     robots: { index: true, follow: true },
   }
 }
