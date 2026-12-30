@@ -465,6 +465,39 @@ const reminderScreens = [
   },
 ] as const
 
+const footerSections: readonly {
+  title: string
+  links: readonly { href: string; label: string; hrefLang?: string; lang?: string }[]
+}[] = [
+  {
+    title: 'Resources',
+    links: [
+      { href: '/docs', label: 'Docs' },
+      { href: '/blog', label: 'Blog' },
+      { href: '/article', label: 'Articles' },
+      { href: '/tools/step-goal-calculator', label: 'Step goal calculator' },
+    ],
+  },
+  {
+    title: 'Info',
+    links: [
+      { href: '/about', label: 'About' },
+      { href: '/media', label: 'Media' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { href: '/privacy', label: 'Privacy' },
+      { href: '/terms', label: 'Terms' },
+    ],
+  },
+  {
+    title: 'Language',
+    links: [{ href: '/es', label: 'Español', hrefLang: 'es', lang: 'es' }],
+  },
+]
+
 export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden bg-[var(--page-bg)] text-[var(--text-strong)] transition-colors duration-300">
@@ -572,10 +605,10 @@ export default function Home() {
         </div>
         {/* The model card, on a soft gradient instead of its usual surface. */}
         <div
-          className="mt-12 rounded-2xl [&>figure]:mt-0 [&>figure]:border-0 [&>figure]:bg-transparent"
+          className="mt-12 rounded-2xl border border-[color:var(--border)] [&>figure]:mt-0 [&>figure]:border-0 [&>figure]:bg-transparent"
           style={{
             backgroundImage:
-              'linear-gradient(100deg, color-mix(in oklch, var(--accent-color) 25%, transparent), color-mix(in oklch, var(--accent-pink) 25%, transparent) 50%, color-mix(in oklch, var(--accent-sky) 25%, transparent))',
+              'linear-gradient(135deg, color-mix(in oklch, var(--accent-sky) 7%, transparent), color-mix(in oklch, var(--accent-sky) 1.5%, transparent))',
           }}>
           <BoostedTreesChart />
         </div>
@@ -920,38 +953,34 @@ export default function Home() {
         </div>
       </PageSection>
 
-      <footer className={`border-t border-[color:var(--border)] py-8 ${pageGutter}`}>
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-[var(--text-subtle)] sm:flex-row sm:items-center sm:justify-between">
-          <SiteLogo textOnly={true} />
-          <div className="-my-2 flex flex-wrap gap-x-6">
-            <Link href="/docs" className="py-2 transition hover:text-[var(--text-strong)]">
-              Docs
-            </Link>
-            <Link href="/blog" className="py-2 transition hover:text-[var(--text-strong)]">
-              Blog
-            </Link>
-            <Link href="/article" className="py-2 transition hover:text-[var(--text-strong)]">
-              Articles
-            </Link>
-            <Link href="/tools/step-goal-calculator" className="py-2 transition hover:text-[var(--text-strong)]">
-              Step goal calculator
-            </Link>
-            <Link href="/media" className="py-2 transition hover:text-[var(--text-strong)]">
-              Media
-            </Link>
-            <Link href="/about" className="py-2 transition hover:text-[var(--text-strong)]">
-              About
-            </Link>
-            <Link href="/terms" className="py-2 transition hover:text-[var(--text-strong)]">
-              Terms
-            </Link>
-            <Link href="/privacy" className="py-2 transition hover:text-[var(--text-strong)]">
-              Privacy
-            </Link>
-            <Link href="/es" hrefLang="es" lang="es" className="py-2 transition hover:text-[var(--text-strong)]">
-              Español
-            </Link>
+      <footer className={`border-t border-[color:var(--border)] py-12 sm:py-16 ${pageGutter}`}>
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SiteLogo textOnly={true} />
+            <p className="mt-3 max-w-xs text-sm leading-6 text-[var(--text-subtle)]">
+              Daily steps on your screen, with gentle nudges only when you need them.
+            </p>
           </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+            {footerSections.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-subtle)]">{section.title}</h2>
+                <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
+                  {section.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        hrefLang={link.hrefLang}
+                        lang={link.lang}
+                        className="inline-block py-0.5 transition hover:text-[var(--text-strong)]">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
       </footer>
     </main>

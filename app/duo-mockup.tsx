@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { CSSProperties, ReactNode } from 'react'
-import closedFrame from '../public/assets/iPhone Duo - Night Sky - Outer Closed Portrait.webp'
-import openFrame from '../public/assets/iPhone Duo - Night Sky - Inner Open Landscape.webp'
+import closedFrame from '../public/assets/iphone-duo-night-sky-outer-closed-portrait.webp'
+import openFrame from '../public/assets/iphone-duo-night-sky-inner-open-landscape.webp'
 
 export type DuoPose = 'closed' | 'open'
 

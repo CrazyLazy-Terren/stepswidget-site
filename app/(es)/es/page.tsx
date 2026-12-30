@@ -386,6 +386,37 @@ function StarRating({ rating }: { rating: number }) {
   )
 }
 
+const footerSections: readonly {
+  title: string
+  links: readonly { href: string; label: string; hrefLang?: string; lang?: string }[]
+}[] = [
+  {
+    title: 'Recursos',
+    links: [
+      { href: '/docs', label: 'Documentación' },
+      { href: '/es/blog', label: 'Blog' },
+    ],
+  },
+  {
+    title: 'Información',
+    links: [
+      { href: '/about', label: 'Acerca de' },
+      { href: '/media', label: 'Medios' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { href: '/privacy', label: 'Privacidad' },
+      { href: '/terms', label: 'Términos' },
+    ],
+  },
+  {
+    title: 'Idioma',
+    links: [{ href: '/', label: 'English', hrefLang: 'en', lang: 'en' }],
+  },
+]
+
 export default function SpanishHome() {
   return (
     <main className="min-h-screen overflow-hidden bg-[var(--page-bg)] text-[var(--text-strong)] transition-colors duration-300">
@@ -658,32 +689,34 @@ export default function SpanishHome() {
         </div>
       </PageSection>
 
-      <footer className={`border-t border-[color:var(--border)] py-8 ${pageGutter}`}>
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-[var(--text-subtle)] sm:flex-row sm:items-center sm:justify-between">
-          <SiteLogo textOnly={true} href="/es" />
-          <div className="-my-2 flex flex-wrap gap-x-6">
-            <Link href="/docs" className="py-2 transition hover:text-[var(--text-strong)]">
-              Documentación
-            </Link>
-            <Link href="/es/blog" className="py-2 transition hover:text-[var(--text-strong)]">
-              Blog
-            </Link>
-            <Link href="/media" className="py-2 transition hover:text-[var(--text-strong)]">
-              Medios
-            </Link>
-            <Link href="/about" className="py-2 transition hover:text-[var(--text-strong)]">
-              Acerca de
-            </Link>
-            <Link href="/terms" className="py-2 transition hover:text-[var(--text-strong)]">
-              Términos
-            </Link>
-            <Link href="/privacy" className="py-2 transition hover:text-[var(--text-strong)]">
-              Privacidad
-            </Link>
-            <Link href="/" hrefLang="en" lang="en" className="py-2 transition hover:text-[var(--text-strong)]">
-              English
-            </Link>
+      <footer className={`border-t border-[color:var(--border)] py-12 sm:py-16 ${pageGutter}`}>
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SiteLogo textOnly={true} href="/es" />
+            <p className="mt-3 max-w-xs text-sm leading-6 text-[var(--text-subtle)]">
+              Tus pasos diarios en pantalla, con avisos amables solo cuando hace falta.
+            </p>
           </div>
+          <nav aria-label="Pie de página" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+            {footerSections.map((section) => (
+              <div key={section.title}>
+                <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--text-subtle)]">{section.title}</h2>
+                <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-muted)]">
+                  {section.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        hrefLang={link.hrefLang}
+                        lang={link.lang}
+                        className="inline-block py-0.5 transition hover:text-[var(--text-strong)]">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
         </div>
       </footer>
     </main>

@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
         source: '/:key([a-f0-9]{32}).txt',
         destination: '/api/indexnow-key/:key',
       },
+      {
+        source: '/blog/color_theme.webp',
+        destination: '/assets/blog/color_theme.webp',
+      },
     ]
   },
 }

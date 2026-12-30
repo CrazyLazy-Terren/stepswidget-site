@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { CSSProperties, ReactNode } from 'react'
-import frame from '../public/assets/iPhone 18 Pro Max - Black - Portrait.webp'
+import frame from '../public/assets/iphone-18-pro-max-black-portrait.webp'
 
 /*
  * Measured from the frame PNG (1470×3000). The screen opening is 1320×2868 at
