@@ -6,17 +6,17 @@ const styleScreens = [
   {
     src: '/assets/style-picker.webp',
     alt: 'Style picker: a live 8,072-step widget preview above rows of solid, two-tone, ring and striped colour styles',
-    title: 'Pick a style',
-    description: 'Swipe through the widget layouts and tap a colour. The preview updates live, so you see the widget before it lands on your Home Screen.',
+    title: 'See It Before It Hits Your Screen',
+    description: 'Try different layouts and colors with a live preview, so you know it fits your Home Screen before you add it.',
     href: '/docs/widgets/widget-gallery',
     linkLabel: 'Every widget style',
   },
   {
     src: '/assets/style-editor-dark.webp',
     alt: 'Photo style editor: a mountain photo behind an 8,072-step widget, with Tone, Blur and Foreground controls',
-    title: 'Make one from a photo',
+    title: 'Start From Any Photo',
     description:
-      'Put the picture itself behind your step count, or lift its colours onto the widget. Then set tone, blur and foreground until the numbers read clearly.',
+      'Put a favorite photo behind your steps, or lift its colors onto the widget — tuned so the numbers stay easy to read.',
     href: '/docs/widgets/photo-styles',
     linkLabel: 'Styles from a photo',
   },

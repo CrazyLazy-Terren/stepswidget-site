@@ -11,8 +11,8 @@ const SCREENSHOTS: Record<DuoPose, string> = {
 
 const captions: Record<'en' | 'es', Record<DuoPose, string>> = {
   en: {
-    closed: 'Folded: one column, with the toolbar in the vertical bar beside it.',
-    open: 'Open: the widget and every style at full size, with its options a tap away in the side bar.',
+    closed: 'Folded: clean and focused for a quick one-handed check.',
+    open: 'Open: full-size previews and every style option right beside your widget.',
   },
   es: {
     closed: 'Plegado: una columna, con la barra de herramientas vertical al lado.',

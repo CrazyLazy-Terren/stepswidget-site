@@ -71,7 +71,7 @@ export function LockScreenRow({ className = '' }: { className?: string }) {
 
   return (
     <div
-      className={`flex w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl sm:py-10 py-6 text-[var(--lock-screen-fg)] select-none ${className}`.trim()}
+      className={`flex w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl sm:py-12 py-6 text-[var(--lock-screen-fg)] select-none ${className}`.trim()}
       style={{ background: wallpaper }}
       onPointerEnter={(event) => event.pointerType !== 'touch' && setPaused(true)}
       onPointerLeave={() => setPaused(false)}

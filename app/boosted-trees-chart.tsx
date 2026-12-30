@@ -620,9 +620,8 @@ export function BoostedTreesChart() {
         </span>
       </p>
       <figcaption className="mt-8 border-t border-[color:var(--border)] pt-6 text-sm leading-6 text-[var(--text-muted)]">
-        Gradient-boosted trees, the same approach behind LightGBM, run right on your iPhone using Core ML’s MLBoostedTreeRegressor. Each tree asks a few
-        questions about your day, then corrects what the earlier trees got wrong. Together, their predictions estimate where your day will end. Illustrative
-        example.
+        A small model on your iPhone checks your pace against your usual routine — morning vs. evening, weekday vs. weekend — to estimate where today will end.
+        If you’re already on track, it stays quiet. Illustrative example.
       </figcaption>
     </figure>
   )

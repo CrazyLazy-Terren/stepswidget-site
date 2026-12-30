@@ -28,17 +28,16 @@ export const metadata: Metadata = {
 
 const shareCards = [
   {
-    title: 'Share a style, not just a screenshot',
+    title: 'Share a Style',
     eyebrow: 'Style sharing',
-    description:
-      'Send a photo with its style recipe attached. Anyone with Steps can open it, or scan the code, to recreate the widget with the same framing, tone and colour.',
+    description: 'Made a look you’re proud of? Send it to a friend — they can open it or scan the code to get the exact same widget on their phone in a tap.',
     image: '/assets/share-style.webp',
     imageAlt: 'Share Style screen: a photo with its style recipe and a QR code to recreate the widget',
     href: '/docs/widgets/share-a-style',
     linkLabel: 'How sharing works',
   },
   {
-    title: 'Walk with a friend, side by side',
+    title: 'Walk With a Friend, Side by Side',
     eyebrow: 'New · Walk with me',
     description:
       'Swap cards with someone you know and see each other’s day, hour by hour, right on your Home Screen. It only starts when you both say yes, and everything is sealed on your iPhone so only their phone can read it.',
@@ -84,24 +83,23 @@ const hitDaysPerStage = 5
 
 const streakRules: readonly { title: string; description: string; icon?: 'spent' | 'earn' | 'stepBack' }[] = [
   {
-    title: 'Start with two skip days',
-    description: 'Every plan begins with 2 skip days, ready for a long flight, or a rainy weekend.',
+    title: 'Built-In Buffer for Busy Days',
+    description: 'You start with 2 skip days ready for a long flight, a sick day, or a rainy weekend.',
   },
   {
-    title: 'A missed day uses one',
+    title: 'Miss a Day Without Losing Ground',
     icon: 'spent',
-    description: 'It is used automatically. Your stage count is kept, so you lose no progress, but your streak starts over.',
+    description: 'A skip day covers it automatically so your stage progress stays intact.',
   },
   {
-    title: 'A 3-day streak earns one back',
+    title: 'Earn Your Cushion Back',
     icon: 'earn',
-    description: 'Hit your goal three days running and the streak bar fills, giving you a skip day back, up to a maximum of 3.',
+    description: 'Hit your goal three days in a row to earn a skip day back (up to 3).',
   },
   {
-    title: 'Run out, step back one stage',
+    title: 'A Soft Landing After a Tough Week',
     icon: 'stepBack',
-    description:
-      'Miss with no skip days left and you drop one stage and restart its count. Skip days refill to 2, so one bad week can’t slide you all the way down.',
+    description: 'Even if you run out, you only step back one stage and refill to 2 skip days — never back to square one.',
   },
 ]
 
@@ -167,32 +165,32 @@ function StreakBar({ filled, className = '' }: { filled: number; className?: str
 /** Icon paths on a 24-unit grid, stroked. */
 const trustFacts = [
   {
-    label: 'Step data',
-    value: 'Read from Apple Health on device',
+    label: 'No Extra Setup',
+    value: 'Works with the steps your iPhone already counts',
     icon: 'M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2Z',
   },
   {
-    label: 'The model',
-    value: 'Trains and runs on your device',
+    label: 'Stays on Your Phone',
+    value: 'Everything happens right on your device',
     icon: 'M8 4.5h8A3.5 3.5 0 0 1 19.5 8v8a3.5 3.5 0 0 1-3.5 3.5H8A3.5 3.5 0 0 1 4.5 16V8A3.5 3.5 0 0 1 8 4.5ZM9.5 9.5h5v5h-5zM9 2v2.5M15 2v2.5M9 19.5V22M15 19.5V22M2 9h2.5M2 15h2.5M19.5 9H22M19.5 15H22',
   },
   {
-    label: 'Account',
-    value: 'None — there is nothing to sign in to',
+    label: 'Just Open and Go',
+    value: 'No account, no profile, nothing to set up',
     icon: 'M12 12a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5ZM5 20c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5M4 4l16 16',
   },
   {
-    label: 'Nudges',
-    value: 'Free, including every setting',
+    label: 'Free to Use',
+    value: 'Widgets and reminders are free — no ads, ever',
     icon: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5l1.5-2ZM10 21h4',
   },
 ]
 
 const storyParagraphs = [
   'Steps Widget started with a simple idea: if you want to move more, make it easier to see how much you’ve already moved. That’s where the glance came from.',
-  'Steps Widget are meant to make your progress visible, but too often, they feel like a compromise for your Home Screen. I wanted to build one you’d actually want to keep there — something that feels like it belongs on your phone. When your steps are always in sight, you don’t have to remember to check.',
+  'Step widgets are meant to make your progress visible, but too often, they feel like a compromise for your Home Screen. I wanted to build one you’d actually want to keep there — something that feels like it belongs on your phone. When your steps are always in sight, you don’t have to remember to check.',
   'Then came the nudge. Most reminders run on a schedule: every hour, every day, the same notification whether you need it or not. Eventually, you tune them out.',
-  'Nudge takes a different approach. It runs quietly on your device, paying attention to how your day unfolds. When you’re likely to fall short of your goal, it gives you a gentle reminder at a time when it might actually help.',
+  'Steps takes a different approach. It runs quietly on your device, paying attention to how your day unfolds. When you’re likely to fall short of your goal, it gives you a gentle reminder at a time when it might actually help.',
   'Steps Widget is built solo, guided by one question: what genuinely helps people move more? Not what a fitness app is expected to include, but what makes a difference in everyday life.',
 ]
 
@@ -249,39 +247,41 @@ const reviews: readonly Review[] = [
 
 const privacyCards = [
   {
-    title: 'The model stays on your device',
+    title: 'Your Routine Never Leaves Your Phone',
     description:
-      'Your activity pattern is learned on your iPhone or Apple Watch and retrained there. Nothing about your routine is uploaded, and no server is involved in deciding when to nudge you.',
+      'Steps learns when you usually walk right on your iPhone or Apple Watch. Nothing about your day is uploaded, and no server is involved in deciding when to nudge you.',
   },
   {
-    title: 'Three read-only Health types',
-    description: 'Step count, stand hours, and your activity summary — read with your permission. The app never writes to Health and never asks for more.',
-  },
-  {
-    title: 'No account, no public leaderboard',
+    title: 'Read-Only Apple Health Access',
     description:
-      'There is no sign-in, no password, and no social feed. The only ranking is one you start in Messages, between the people already in that conversation. A database that was never assembled cannot leak.',
+      'Only three things are read, with your permission: step count, stand hours, and your activity summary. Steps never edits your Health data and never asks for more.',
   },
   {
-    title: 'iCloud carries settings only',
-    description: 'Your goal, nudge preferences, and widget styles follow you through your own private iCloud. Your step history stays in Apple Health.',
+    title: 'No Account, No Public Leaderboard',
+    description:
+      'There is no sign-in, no password, and no social feed. Sharing only happens when you invite someone you know. A database that was never assembled cannot leak.',
+  },
+  {
+    title: 'Private Sync Across Your Devices',
+    description:
+      'Switch phones or add a Watch and your styles and goals come with you via iCloud — while your step history stays in Apple Health.',
   },
 ]
 
 const watchCards = [
   {
-    title: 'Nudges on your wrist',
-    description: 'Goal nudges run right on your Apple Watch, so you still feel a tap on your wrist when your iPhone is in another room.',
+    title: 'Nudges on Your Wrist',
+    description: 'Feel a gentle tap on your wrist when you’re falling behind — even when your iPhone is in another room.',
     image: '/assets/w01.webp',
   },
   {
-    title: 'Steps at a glance',
-    description: 'Three complication styles for any watch face. The rectangular one marks the hours you stood alongside the chart.',
+    title: 'Steps at a Glance',
+    description: 'Raise your wrist to see today’s count and how your hours are filling in, right on your watch face.',
     image: '/assets/w02.webp',
   },
   {
-    title: 'Your style, on your wrist',
-    description: 'Match your watch face. Your style and settings stay in sync across your devices.',
+    title: 'Your Style, on Your Wrist',
+    description: 'Your colors, style, and goal carry over from iPhone automatically, so your Watch feels just as personal.',
     image: '/assets/w03.webp',
   },
 ]
@@ -475,11 +475,13 @@ export default function Home() {
         <HeroPreview
           intro={
             <div className="flex flex-col items-start">
-              <p className="mt-12 text-md font-bold uppercase tracking-[0.14em] text-[var(--accent-color)]">Move More, at Your Own Pace.</p>
-              <h1 className="mt-2 text-balance text-5xl font-semibold tracking-[-0.02em] text-[var(--text-strong)] sm:text-7xl">Your Walking Companion</h1>
+              <p className="mt-12 text-md font-bold uppercase tracking-[0.14em] text-[var(--accent-color)]">Your Walking Companion</p>
+              <h1 className="mt-2 text-balance text-5xl font-semibold tracking-[-0.02em] text-[var(--text-strong)] sm:text-6xl">
+                Move More, Without the Noise.
+              </h1>
               <p className="mt-12 max-w-3xl text-pretty text-lg leading-8 text-[var(--text-muted)]">
-                Stay connected with your movement, discover your own pace, and get a little encouragement along the way. It brings together thoughtful features
-                and gentle guidance to help you keep moving, wherever life takes you.
+                No workouts, no calorie charts, and no hourly alarms you’ll just swipe away. Just your daily steps right on your screen, styled to match your
+                phone, with a gentle nudge only when today is slipping behind.
               </p>
 
               <AppStoreButton className="mt-12" />
@@ -498,7 +500,7 @@ export default function Home() {
           <summary className="flex cursor-pointer list-none items-center gap-4 text-sm font-medium text-[var(--text-muted)] transition hover:text-[var(--text-strong)] [&::-webkit-details-marker]:hidden">
             <span className="flex-1 border-t border-[color:var(--border-strong)]" aria-hidden="true" />
             <span className="flex items-center gap-2">
-              Custom Styles
+              Customize With Your Own Photo
               <svg className="size-4 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
               </svg>
@@ -506,8 +508,8 @@ export default function Home() {
             <span className="flex-1 border-t border-[color:var(--border-strong)]" aria-hidden="true" />
           </summary>
 
-          <SectionHeading eyebrow="Custom styles" title="A style that’s yours.">
-            Pick a look for your Home Screen widget, or turn any photo into one.
+          <SectionHeading eyebrow="Custom Styles" title="Make It Yours.">
+            Start from a ready-made look, or turn a favorite photo into a widget no one else has.
           </SectionHeading>
 
           <StyleScreens className="mt-12 grid gap-12 sm:grid-cols-2" />
@@ -515,10 +517,10 @@ export default function Home() {
       </PageSection>
       <PageSection paddingY="section">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="min-w-0 lg:col-span-5">
+          <div className="min-w-0 lg:col-span-7">
             <LockScreenRow />
           </div>
-          <dl className="grid min-w-0 grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7 lg:gap-y-10">
+          <dl className="grid min-w-0 grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-5 lg:gap-y-10">
             {trustFacts.map((fact) => (
               <div key={fact.label} className="flex items-start gap-4 sm:flex-col sm:gap-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--accent-color)_14%,transparent)] text-[var(--accent-color)]">
@@ -556,8 +558,9 @@ export default function Home() {
       <PageSection id="reminder" paddingY="section">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionHeading eyebrow="Walking Reminder" title="Nudge When It's Time.">
-              An on-device model learns your patterns and steps in only when you’re heading for a miss, giving a timely nudge when it matters.
+            <SectionHeading eyebrow="Walking Reminder" title="Only Nudges When You Need It.">
+              Most reminders buzz every hour until you mute them. Steps learns your usual day and stays quiet when you’re on track — tapping you only when today
+              is slipping behind.
             </SectionHeading>
           </div>
           {/* The nudge the diagram below ends in: 2,100 short at 2 PM, 8 hours left. */}
@@ -594,8 +597,8 @@ export default function Home() {
               sizes="(max-width: 1024px) 100vw, 448px"
               className="fade-edges-uneven pointer-events-none h-auto w-full mb-4"
             />
-            Every day is a chance to get a little closer to your goal. Your Walking Plan helps you find a pace that works for you, celebrate the progress you
-            make, and keep going when life gets in the way.
+            A single busy week shouldn’t reset you to zero. Your Walking Plan grows your daily goal a little at a time, with built-in skip days so missing a day
+            never means starting over.
           </SectionHeading>
 
           <dl className="mt-10 space-y-6">
@@ -781,17 +784,16 @@ export default function Home() {
         <IPhoneCarousel screens={reminderScreens} className="mx-auto w-full max-w-96 lg:col-span-6" sizes="(max-width: 720px) 80vw, 288px" />
       </PageSection> */}
       <PageSection id="share" paddingY="section">
-        <SectionHeading eyebrow="Sharing" title="Share Your Style. Compare Your Steps.">
-          Send a widget look to a friend, or walk with one, side by side on your Home Screen.
+        <SectionHeading eyebrow="Sharing" title="Share Your Style. Walk Together.">
+          Send a widget look to a friend, or follow each other’s day side by side on your Home Screen.
         </SectionHeading>
 
         <PhoneFeatures features={shareCards} />
       </PageSection>
 
       <PageSection id="iphone-duo" paddingY="section">
-        <SectionHeading eyebrow="iPhone Duo" title="Adopt for the Fold.">
-          Steps Widget adapts seamlessly to the iPhone Duo's unique foldable display, ensuring your content is always presented optimally, whether folded,
-          half-folded, or fully open.
+        <SectionHeading eyebrow="iPhone Duo" title="Ready for the Fold.">
+          Check your day one-handed while folded, or open up to browse styles and customize your widget with room to breathe.
         </SectionHeading>
         <ArrowLink href="/blog/iphone-duo-layout" className="mt-6 text-sm font-medium text-[var(--accent-color)] transition hover:opacity-80">
           How I adapted Steps for iPhone Duo
@@ -814,7 +816,7 @@ export default function Home() {
 
       <PageSection id="watch" paddingY="section">
         <SectionHeading eyebrow="Apple Watch" title="Optional, but Better Together.">
-          Your Apple Watch counts walks your iPhone misses, delivers gentle nudges right to your wrist, and provides the stand-hour data shown in your chart.
+          Leave your iPhone on your desk. Your Watch still counts every walk, taps your wrist when it’s time to move, and fills in your stand hours.
         </SectionHeading>
 
         <div className="relative mx-auto my-12 aspect-[9/7] overflow-hidden">
@@ -850,7 +852,8 @@ export default function Home() {
 
       <PageSection id="privacy" paddingY="section">
         <SectionHeading eyebrow="Private by Design" title="Everything Happens on Your Device.">
-          The model that decides when to nudge you runs entirely on your device. No account, no sign-in, no social feed, and no server needed.
+          Your daily routine belongs to you. Everything that powers your widgets and nudges runs right on your device — no account, no feed, and no server in
+          the middle.
         </SectionHeading>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2">

@@ -70,8 +70,9 @@ export function WidgetStyleWall({ heading }: { heading?: ReactNode }) {
       <div className="flex flex-col gap-8 md:flex-row md:items-start md:gap-6">
         <div className="min-w-0 flex-1">
           {heading ?? (
-            <SectionHeading eyebrow="Widget Style" title="The Widget, You Keep.">
-              Minimal step counts, progress rings, hourly charts, and Lock Screen gauges keep your progress visible across iPhone, Apple Watch, and Mac.
+            <SectionHeading eyebrow="Widget Style" title="The Widget You Actually Keep.">
+              Your Home Screen shouldn’t look like a fitness dashboard. Choose a clean count, a ring, or a chart in colors that match your wallpaper — when it
+              fits your screen, you don’t have to remember to check, you just glance.
             </SectionHeading>
           )}
         </div>
