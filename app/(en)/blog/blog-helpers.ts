@@ -116,6 +116,15 @@ function keywordTokens(post: BlogPost): Set<string> {
   return tokens
 }
 
+function deterministicHash(input: string): number {
+  let hash = 2166136261
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
 /**
  * Selects related posts by keyword & category relevance rather than purely
  * newest-first, so internal link equity spreads across the entire archive.
@@ -135,14 +144,14 @@ export function getRelatedPosts(current: BlogPost, allPosts: BlogPost[], limit =
       for (const token of tokens) {
         if (currentTokens.has(token)) score += 1
       }
-      return { post, score }
+      return { post, score, tie: deterministicHash(`${current.slug}::${post.slug}`) }
     })
 
   scored.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score
     // Deterministic tie-breaker varied by current slug so posts in the same
-    // category don't all point to the identical 3 newest articles.
-    return a.post.slug.localeCompare(b.post.slug)
+    // category don't all point to the identical 3 articles.
+    return a.tie - b.tie
   })
 
   return scored.slice(0, limit).map((item) => item.post)
